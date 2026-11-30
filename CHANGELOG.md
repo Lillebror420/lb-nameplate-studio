@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — Text color
+
+- Text color selector in the visual editor with automatic defaults, eight presets, native color picker and HEX input.
+- Live preview, translated controls in all five languages and backward-compatible `text_color` configuration.
+- Existing designs, proportions, fonts and local name/design overrides are unchanged.
+
 ## 1.0.0 — First public release candidate
 
 - Self-contained JavaScript module for HACS and manual installation.

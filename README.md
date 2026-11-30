@@ -23,11 +23,11 @@ The project is intended for HACS custom repository installation first. It is not
 
 ### Manual installation
 
-Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.0.0` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
+Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.0.1` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
 
 ## Configuration
 
-Use the visual editor to select a design, font, language and letter spacing. Changes in the editor appear in the preview and are stored in the dashboard when saved.
+Use the visual editor to select a design, font, text color, language and letter spacing. Changes in the editor appear in the preview and are stored in the dashboard when saved.
 
 ![Visual card editor in a standalone preview](screenshots/editor.png)
 
@@ -37,6 +37,7 @@ name: YOUR NAME
 variant: bus_green
 font: classic
 letter_spacing: 10
+text_color: auto
 language: auto
 id: living-room-nameplate
 show_settings: false
@@ -49,6 +50,7 @@ show_settings: false
 | `variant` | `bus_red` | Plate design key, see below |
 | `font` | `classic` | Font preset |
 | `letter_spacing` | `10` | Spacing in SVG design units (0–30, UI step 0.5); scales with card width |
+| `text_color` | `auto` | Automatic (dark on license plates, off-white otherwise), or a quoted HEX color such as `"#FF8800"`. Presets and a color picker are available in the visual editor. |
 | `language` | `auto` | UI language, not the plate text |
 | `id` | `navneskilt` if omitted in YAML | Unique ID per card for local storage; newly added visual cards receive a generated ID |
 | `show_settings` | `true` | Show the small settings gear on the plate |
@@ -86,7 +88,7 @@ Switching the UI language does not translate your nameplate text.
 
 ### Local settings and privacy
 
-The optional gear menu changes the name and design in the current browser only. Font, spacing and language are configured in the dashboard editor. Locally saved names and designs override the dashboard defaults for the same card ID. To clear an override, open the gear menu, select Reset and Save. Keep IDs unique if you use multiple cards. Disable the gear if you want a clean, decorative plate.
+The optional gear menu changes the name and design in the current browser only. Font, spacing, text color and language are configured in the dashboard editor. Locally saved names and designs override the dashboard defaults for the same card ID. To clear an override, open the gear menu, select Reset and Save. Keep IDs unique if you use multiple cards. Disable the gear if you want a clean, decorative plate.
 
 The card makes no external network requests and requires no entity access. It only stores optional local name/design overrides in browser local storage. All artwork is embedded in the module.
 

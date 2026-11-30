@@ -1,7 +1,7 @@
 /* LB Nameplate Studio | v1.0.0 | MIT | github.com/Lillebror420/lb-nameplate-studio */
 (() => {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const TAG = 'lb-nameplate-studio';
   const EDITOR = 'lb-nameplate-studio-editor';
 
@@ -53,7 +53,20 @@
     "serif": "Elegant",
     "mono": "Skrivemaskine",
     "script": "Håndskrift",
-    "tech": "Teknisk"
+    "tech": "Teknisk",
+    "textColor": "Tekstfarve",
+    "colorAuto": "Automatisk",
+    "colorChoose": "Vælg farve",
+    "colorHex": "HEX-farve",
+    "colorWhite": "Hvid",
+    "colorBlack": "Sort",
+    "colorRed": "Rød",
+    "colorBlue": "Blå",
+    "colorGreen": "Grøn",
+    "colorYellow": "Gul",
+    "colorPurple": "Lilla",
+    "colorOrange": "Orange",
+    "colorInvalid": "Indtast en HEX-farve med seks cifre, f.eks. #FF8800."
   },
   "en": {
     "language": "Language",
@@ -101,7 +114,20 @@
     "serif": "Elegant",
     "mono": "Typewriter",
     "script": "Handwriting",
-    "tech": "Technical"
+    "tech": "Technical",
+    "textColor": "Text color",
+    "colorAuto": "Automatic",
+    "colorChoose": "Choose color",
+    "colorHex": "HEX color",
+    "colorWhite": "White",
+    "colorBlack": "Black",
+    "colorRed": "Red",
+    "colorBlue": "Blue",
+    "colorGreen": "Green",
+    "colorYellow": "Yellow",
+    "colorPurple": "Purple",
+    "colorOrange": "Orange",
+    "colorInvalid": "Enter a six-digit HEX color, e.g. #FF8800."
   },
   "nb": {
     "language": "Språk",
@@ -149,7 +175,20 @@
     "serif": "Elegant",
     "mono": "Skrivemaskin",
     "script": "Håndskrift",
-    "tech": "Teknisk"
+    "tech": "Teknisk",
+    "textColor": "Tekstfarge",
+    "colorAuto": "Automatisk",
+    "colorChoose": "Velg farge",
+    "colorHex": "HEX-farge",
+    "colorWhite": "Hvit",
+    "colorBlack": "Svart",
+    "colorRed": "Rød",
+    "colorBlue": "Blå",
+    "colorGreen": "Grønn",
+    "colorYellow": "Gul",
+    "colorPurple": "Lilla",
+    "colorOrange": "Oransje",
+    "colorInvalid": "Angi en HEX-farge med seks sifre, f.eks. #FF8800."
   },
   "sv": {
     "language": "Språk",
@@ -197,7 +236,20 @@
     "serif": "Elegant",
     "mono": "Skrivmaskin",
     "script": "Handstil",
-    "tech": "Teknisk"
+    "tech": "Teknisk",
+    "textColor": "Textfärg",
+    "colorAuto": "Automatisk",
+    "colorChoose": "Välj färg",
+    "colorHex": "HEX-färg",
+    "colorWhite": "Vit",
+    "colorBlack": "Svart",
+    "colorRed": "Röd",
+    "colorBlue": "Blå",
+    "colorGreen": "Grön",
+    "colorYellow": "Gul",
+    "colorPurple": "Lila",
+    "colorOrange": "Orange",
+    "colorInvalid": "Ange en HEX-färg med sex siffror, t.ex. #FF8800."
   },
   "de": {
     "language": "Sprache",
@@ -245,7 +297,20 @@
     "serif": "Elegant",
     "mono": "Schreibmaschine",
     "script": "Handschrift",
-    "tech": "Technisch"
+    "tech": "Technisch",
+    "textColor": "Textfarbe",
+    "colorAuto": "Automatisch",
+    "colorChoose": "Farbe auswählen",
+    "colorHex": "HEX-Farbe",
+    "colorWhite": "Weiß",
+    "colorBlack": "Schwarz",
+    "colorRed": "Rot",
+    "colorBlue": "Blau",
+    "colorGreen": "Grün",
+    "colorYellow": "Gelb",
+    "colorPurple": "Violett",
+    "colorOrange": "Orange",
+    "colorInvalid": "Gib einen sechsstelligen HEX-Farbwert ein, z. B. #FF8800."
   }
 };
   const LANGUAGES = {en:'English',da:'Dansk',nb:'Norsk (bokmål)',sv:'Svenska',de:'Deutsch'};
@@ -398,7 +463,38 @@
 
   const fontChoices = t => Object.entries(fonts).map(([key,f])=>`<button type="button" class="font-option" data-font="${key}" aria-pressed="false"><span class="font-sample" style="font-family:${f.family};font-weight:${f.weight};font-style:${f.style}">Aa Bb</span><span class="font-label">${t[key]}</span></button>`).join('');
 
+  const COLOR_PRESETS = [['#ffffff','colorWhite'],['#151515','colorBlack'],['#f44336','colorRed'],['#2196f3','colorBlue'],['#4caf50','colorGreen'],['#ffda44','colorYellow'],['#b678ee','colorPurple'],['#ff8800','colorOrange']];
+  const colorOf = v => {
+    const s=String(v??'auto').trim().toLowerCase();
+    if(/^#[0-9a-f]{6}$/.test(s)) return s;
+    if(/^#[0-9a-f]{3}$/.test(s)) return '#'+s.slice(1).split('').map(x=>x+x).join('');
+    return 'auto';
+  };
+  const actualColor = (value,variant) => colorOf(value)==='auto' ? (isLicense(variant)?'#151515':'#fffdf5') : colorOf(value);
+  const contrastStroke = hex => {
+    const channels=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+    return .2126*channels[0]+.7152*channels[1]+.0722*channels[2] < .179 ? '#ffffff' : '#101010';
+  };
+  const colorControls = t => `<div class="color-box">
+    <div class="field-title">${t.textColor}</div>
+    <div class="color-options" role="group" aria-label="${t.textColor}">
+      <button type="button" class="color-auto" data-color="auto" aria-pressed="false">${t.colorAuto}</button>
+      ${COLOR_PRESETS.map(([hex,key])=>`<button type="button" class="color-chip" data-color="${hex}" style="--chip:${hex}" aria-label="${t[key]}" title="${t[key]}" aria-pressed="false"></button>`).join('')}
+    </div>
+    <div class="color-fields"><label>${t.colorChoose}<input class="color-picker" type="color" value="#ffffff"></label><label>${t.colorHex}<input class="color-hex" type="text" maxlength="7" placeholder="#FFFFFF" autocomplete="off" spellcheck="false"></label></div>
+  </div>`;
+
   const sharedCSS = `
+    .color-box{display:grid;gap:10px;padding:12px;border:1px solid #8294ad30;border-radius:12px;background:#8294ad0b}
+    .color-options{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .color-options button{height:30px;border:1px solid #8294ad60;border-radius:8px;flex-shrink:0}
+    .color-auto{padding:0 10px;background:transparent;font-size:12px}
+    .color-chip{width:30px;background:var(--chip);position:relative}
+    .color-options button[aria-pressed=true]{outline:2px solid #efb96b;outline-offset:2px}
+    .color-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+    .color-fields input[type=color]{height:40px;width:100%;border:1px solid #8294ad55;border-radius:9px;padding:4px;background:var(--card-background-color,#252525);cursor:pointer}
+    .color-fields .color-hex{font-family:monospace;text-transform:uppercase}
+
     :host{display:block;color:var(--primary-text-color,#eee);font-family:var(--primary-font-family,system-ui,sans-serif)}
     *{box-sizing:border-box}
     button,input,select{font:inherit}
@@ -429,7 +525,7 @@
 
   class Nameplate extends HTMLElement {
     constructor(){ super(); this.attachShadow({mode:'open'}); this._open = false; }
-    static getStubConfig(hass){ return {name:strings('auto',hass).defaultName,variant:'bus_red',id:`nameplate-${Math.random().toString(36).slice(2,10)}`,show_settings:true,letter_spacing:10,font:'classic',language:'auto'}; }
+    static getStubConfig(hass){ return {name:strings('auto',hass).defaultName,variant:'bus_red',id:`nameplate-${Math.random().toString(36).slice(2,10)}`,show_settings:true,letter_spacing:10,font:'classic',language:'auto',text_color:'auto'}; }
     static getConfigElement(){ return document.createElement(EDITOR); }
     getCardSize(){ return 2; }
     getGridOptions(){ return {columns:12,rows:'auto',min_columns:3}; }
@@ -450,7 +546,8 @@
         show_settings: config.show_settings !== false,
         letter_spacing: spacingOf(config.letter_spacing),
         font: fontKey(config.font),
-        language: languageKey(config.language)
+        language: languageKey(config.language),
+        text_color: colorOf(config.text_color)
       };
       if(this._config && JSON.stringify(c) === JSON.stringify(this._config)) return;
       this._config = c;
@@ -558,6 +655,9 @@
       const t=I18N[this._lang];
       bg.alt = `${t.title}: ${d.name || t.unnamed} (${labelOf(d.variant,t)})`;
       text.textContent = d.name;
+      const color=actualColor(this._config.text_color,d.variant);
+      text.style.fill=color;
+      text.style.stroke=license?'none':(this._config.text_color==='auto'?'#101010':contrastStroke(color));
       plate.setAttribute('aria-label', bg.alt);
       this._fit();
       requestAnimationFrame(()=>this._fit());
@@ -606,6 +706,7 @@
         <label>${t.language}<select class="language">${languageOptions(t)}</select></label>
         <label>${t.nameLabel}<input class="name" type="text" maxlength="32"></label>
         ${renderVariantGroups(t)}
+        ${colorControls(t)}
         <div class="spacing-box">
           <label class="field-title" for="lb-spacing">${t.spacing} <output class="spacing-value" for="lb-spacing">10 px</output></label>
           <input id="lb-spacing" class="spacing" type="range" min="0" max="30" step="0.5" value="10" aria-label="${t.spacing}">
@@ -625,6 +726,13 @@
       r.querySelector('.id').addEventListener('change',e=>this._change('id',e.target.value.trim() || 'navneskilt'));
       r.querySelector('.settings').addEventListener('change',e=>this._change('show_settings',e.target.checked));
       r.querySelector('.spacing').addEventListener('input',e=>this._change('letter_spacing',spacingOf(e.target.value)));
+      r.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>this._change('text_color',colorOf(b.dataset.color))));
+      r.querySelector('.color-picker').addEventListener('input',e=>this._change('text_color',colorOf(e.target.value)));
+      const hex=r.querySelector('.color-hex');
+      hex.addEventListener('input',()=>{hex.setCustomValidity('');if(/^#[0-9a-f]{6}$/i.test(hex.value))this._change('text_color',colorOf(hex.value));});
+      const commitHex=()=>{const v=colorOf(hex.value);if(v==='auto' && hex.value.trim()!==''){hex.setCustomValidity(I18N[this._lang].colorInvalid);hex.reportValidity();return;}hex.setCustomValidity('');this._change('text_color',v);};
+      hex.addEventListener('change',commitHex);
+      hex.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitHex();}});
       r.querySelectorAll('.font-option').forEach(b=>b.addEventListener('click',()=>this._change('font',b.dataset.font)));
       r.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>this._change('variant',normalizeVariant(b.dataset.variant))));
       this._ready = true;
@@ -633,6 +741,12 @@
       const r = this.shadowRoot, c = this._config;
       const n = r.querySelector('.name'), i = r.querySelector('.id');
       r.querySelector('.language').value=languageKey(c.language);
+      const selected=colorOf(c.text_color), color=actualColor(selected,c.variant);
+      r.querySelector('.color-picker').value=color;
+      const hex=r.querySelector('.color-hex');
+      hex.setCustomValidity('');
+      hex.value=selected==='auto'?'':selected.toUpperCase();
+      r.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===selected)));
       const defaultName=I18N[this._lang].defaultName;
       if(n.value !== String(c.name ?? defaultName)) n.value = c.name ?? defaultName;
       if(i.value !== String(c.id ?? 'navneskilt')) i.value = c.id ?? 'navneskilt';
@@ -665,7 +779,7 @@
     window.customCards.push({
       type: TAG,
       name: 'LB Nameplate Studio',
-      description: 'Personalized nameplates with 12 designs, 8 fonts, adjustable letter spacing and five languages',
+      description: 'Personalized nameplates with 12 designs, 8 fonts, adjustable letter spacing, text color and five languages',
       preview: true
     });
   }
