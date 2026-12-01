@@ -1,13 +1,67 @@
-/* LB Nameplate Studio | v1.1.0 | MIT | github.com/Lillebror420/lb-nameplate-studio */
+/* LB Nameplate Studio | v1.2.0 | MIT | github.com/Lillebror420/lb-nameplate-studio */
 (() => {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const TAG = 'lb-nameplate-studio';
   const EDITOR = 'lb-nameplate-studio-editor';
 
   // All user-facing card strings are kept in one translation table.
   const I18N = {
   "da": {
+    "international": "Internationale nummerplader",
+    "plate_de": "Tyskland",
+    "plate_se": "Sverige",
+    "plate_no": "Norge",
+    "plate_uk_front": "Storbritannien for",
+    "plate_uk_rear": "Storbritannien bag",
+    "plate_fr": "Frankrig",
+    "plate_nl": "Holland",
+    "plate_it": "Italien",
+    "plate_fi": "Finland",
+    "plate_us_ca": "USA / Californien",
+    "lighting": "Bagbelysning",
+    "glowMode": "Lystilstand",
+    "glowFixed": "Fast farve",
+    "glowEntity": "Følg lys",
+    "glowColor": "Lysfarve",
+    "glowStrength": "Lysstyrke",
+    "lightEntity": "Lys-entity",
+    "rules": "Betingede designs",
+    "ruleHint": "Første matchende regel vinder; manglende entities ignoreres. Regler tilsidesætter den valgte brugerprofil.",
+    "addRule": "Tilføj regel",
+    "removeRule": "Fjern regel",
+    "conditionState": "Tilstand / værdi",
+    "conditionAttribute": "Attribut (valgfri)",
+    "operator": "Sammenligning",
+    "equals": "Lig med",
+    "notEquals": "Ikke lig med",
+    "above": "Over",
+    "below": "Under",
+    "overrideName": "Tilsidesæt tekst",
+    "overrideDesign": "Tilsidesæt design",
+    "overrideColor": "Tilsidesæt tekstfarve",
+    "overrideGlow": "Tilsidesæt lysfarve",
+    "overrideStrength": "Tilsidesæt lysstyrke (%)",
+    "inherit": "Arv / uændret",
+    "subtitleSection": "Undertekst og ikon",
+    "subtitle": "Undertekst",
+    "subtitleSize": "Undertekststørrelse",
+    "subtitleColor": "Undertekstfarve",
+    "icon": "Ikon (MDI)",
+    "iconPosition": "Ikonplacering",
+    "left": "Venstre",
+    "right": "Højre",
+    "iconColor": "Ikonfarve",
+    "iconSize": "Ikonstørrelse",
+    "iconHint": "Alle mdi:-ikoner virker i Home Assistant. Demoen understøtter de viste eksempler.",
+    "animation": "Animation",
+    "animationType": "Effekt",
+    "animationSpeed": "Varighed pr. cyklus (sekunder)",
+    "rainbow": "RGB-tekst",
+    "pulse": "Blød puls",
+    "shine": "Lysskær",
+    "scroll": "Rulletekst",
+
     "personalization": "Personalisering",
     "baseProfile": "Standardskilt",
     "profileUser": "Bruger-ID / vælg bruger",
@@ -117,6 +171,60 @@
     "colorInvalid": "Indtast en HEX-farve med seks cifre, f.eks. #FF8800."
   },
   "en": {
+    "international": "International plates",
+    "plate_de": "Germany",
+    "plate_se": "Sweden",
+    "plate_no": "Norway",
+    "plate_uk_front": "UK front",
+    "plate_uk_rear": "UK rear",
+    "plate_fr": "France",
+    "plate_nl": "Netherlands",
+    "plate_it": "Italy",
+    "plate_fi": "Finland",
+    "plate_us_ca": "USA / California",
+    "lighting": "Backlighting",
+    "glowMode": "Lighting mode",
+    "glowFixed": "Fixed color",
+    "glowEntity": "Follow light",
+    "glowColor": "Light color",
+    "glowStrength": "Intensity",
+    "lightEntity": "Light entity",
+    "rules": "Conditional designs",
+    "ruleHint": "First matching rule wins; missing entities are ignored. Rules override the selected user profile.",
+    "addRule": "Add rule",
+    "removeRule": "Remove rule",
+    "conditionState": "State / value",
+    "conditionAttribute": "Attribute (optional)",
+    "operator": "Comparison",
+    "equals": "Equals",
+    "notEquals": "Does not equal",
+    "above": "Above",
+    "below": "Below",
+    "overrideName": "Override text",
+    "overrideDesign": "Override design",
+    "overrideColor": "Override text color",
+    "overrideGlow": "Override glow color",
+    "overrideStrength": "Override intensity (%)",
+    "inherit": "Inherit / unchanged",
+    "subtitleSection": "Subtitle and icon",
+    "subtitle": "Subtitle",
+    "subtitleSize": "Subtitle size",
+    "subtitleColor": "Subtitle color",
+    "icon": "Icon (MDI)",
+    "iconPosition": "Icon position",
+    "left": "Left",
+    "right": "Right",
+    "iconColor": "Icon color",
+    "iconSize": "Icon size",
+    "iconHint": "Any mdi: icon works in Home Assistant. The demo supports the listed examples.",
+    "animation": "Animation",
+    "animationType": "Effect",
+    "animationSpeed": "Cycle duration (seconds)",
+    "rainbow": "RGB text",
+    "pulse": "Gentle pulse",
+    "shine": "Light sweep",
+    "scroll": "Scrolling text",
+
     "personalization": "Personalization",
     "baseProfile": "Default plate",
     "profileUser": "User ID / select user",
@@ -226,6 +334,60 @@
     "colorInvalid": "Enter a six-digit HEX color, e.g. #FF8800."
   },
   "nb": {
+    "international": "Internasjonale skilt",
+    "plate_de": "Tyskland",
+    "plate_se": "Sverige",
+    "plate_no": "Norge",
+    "plate_uk_front": "Storbritannia foran",
+    "plate_uk_rear": "Storbritannia bak",
+    "plate_fr": "Frankrike",
+    "plate_nl": "Nederland",
+    "plate_it": "Italia",
+    "plate_fi": "Finland",
+    "plate_us_ca": "USA / California",
+    "lighting": "Bakbelysning",
+    "glowMode": "Lysmodus",
+    "glowFixed": "Fast farge",
+    "glowEntity": "Følg lys",
+    "glowColor": "Lysfarge",
+    "glowStrength": "Lysstyrke",
+    "lightEntity": "Lysentitet",
+    "rules": "Betingede design",
+    "ruleHint": "Første regel som passer, vinner. Manglende entiteter ignoreres. Regler overstyrer valgt brukerprofil.",
+    "addRule": "Legg til regel",
+    "removeRule": "Fjern regel",
+    "conditionState": "Tilstand / verdi",
+    "conditionAttribute": "Attributt (valgfri)",
+    "operator": "Sammenligning",
+    "equals": "Lik",
+    "notEquals": "Ikke lik",
+    "above": "Over",
+    "below": "Under",
+    "overrideName": "Overstyr tekst",
+    "overrideDesign": "Overstyr design",
+    "overrideColor": "Overstyr tekstfarge",
+    "overrideGlow": "Overstyr lysfarge",
+    "overrideStrength": "Overstyr lysstyrke (%)",
+    "inherit": "Arv / uendret",
+    "subtitleSection": "Undertekst og ikon",
+    "subtitle": "Undertekst",
+    "subtitleSize": "Undertekststørrelse",
+    "subtitleColor": "Undertekstfarge",
+    "icon": "Ikon (MDI)",
+    "iconPosition": "Ikonplassering",
+    "left": "Venstre",
+    "right": "Høyre",
+    "iconColor": "Ikonfarge",
+    "iconSize": "Ikonstørrelse",
+    "iconHint": "Alle mdi:-ikoner virker i Home Assistant. Demoen støtter eksemplene i listen.",
+    "animation": "Animasjon",
+    "animationType": "Effekt",
+    "animationSpeed": "Varighet per syklus (sekunder)",
+    "rainbow": "RGB-tekst",
+    "pulse": "Myk puls",
+    "shine": "Lyssveip",
+    "scroll": "Rulletekst",
+
     "personalization": "Personalisering",
     "baseProfile": "Standardskilt",
     "profileUser": "Bruker-ID / velg bruker",
@@ -335,6 +497,60 @@
     "colorInvalid": "Angi en HEX-farge med seks sifre, f.eks. #FF8800."
   },
   "sv": {
+    "international": "Internationella skyltar",
+    "plate_de": "Tyskland",
+    "plate_se": "Sverige",
+    "plate_no": "Norge",
+    "plate_uk_front": "Storbritannien fram",
+    "plate_uk_rear": "Storbritannien bak",
+    "plate_fr": "Frankrike",
+    "plate_nl": "Nederländerna",
+    "plate_it": "Italien",
+    "plate_fi": "Finland",
+    "plate_us_ca": "USA / Kalifornien",
+    "lighting": "Bakgrundsbelysning",
+    "glowMode": "Ljusläge",
+    "glowFixed": "Fast färg",
+    "glowEntity": "Följ ljus",
+    "glowColor": "Ljusfärg",
+    "glowStrength": "Ljusstyrka",
+    "lightEntity": "Ljusentitet",
+    "rules": "Villkorsstyrda designer",
+    "ruleHint": "Första matchande regeln gäller. Saknade entiteter ignoreras. Regler åsidosätter vald användarprofil.",
+    "addRule": "Lägg till regel",
+    "removeRule": "Ta bort regel",
+    "conditionState": "Tillstånd / värde",
+    "conditionAttribute": "Attribut (valfritt)",
+    "operator": "Jämförelse",
+    "equals": "Lika med",
+    "notEquals": "Inte lika med",
+    "above": "Över",
+    "below": "Under",
+    "overrideName": "Åsidosätt text",
+    "overrideDesign": "Åsidosätt design",
+    "overrideColor": "Åsidosätt textfärg",
+    "overrideGlow": "Åsidosätt ljusfärg",
+    "overrideStrength": "Åsidosätt ljusstyrka (%)",
+    "inherit": "Ärv / oförändrat",
+    "subtitleSection": "Undertext och ikon",
+    "subtitle": "Undertext",
+    "subtitleSize": "Undertextstorlek",
+    "subtitleColor": "Undertextfärg",
+    "icon": "Ikon (MDI)",
+    "iconPosition": "Ikonplacering",
+    "left": "Vänster",
+    "right": "Höger",
+    "iconColor": "Ikonfärg",
+    "iconSize": "Ikonstorlek",
+    "iconHint": "Alla mdi:-ikoner fungerar i Home Assistant. Demon stöder exemplen i listan.",
+    "animation": "Animering",
+    "animationType": "Effekt",
+    "animationSpeed": "Cykellängd (sekunder)",
+    "rainbow": "RGB-text",
+    "pulse": "Mjuk puls",
+    "shine": "Ljussvep",
+    "scroll": "Rullande text",
+
     "personalization": "Personalisering",
     "baseProfile": "Standardskylt",
     "profileUser": "Användar-ID / välj användare",
@@ -444,6 +660,60 @@
     "colorInvalid": "Ange en HEX-färg med sex siffror, t.ex. #FF8800."
   },
   "de": {
+    "international": "Internationale Kennzeichen",
+    "plate_de": "Deutschland",
+    "plate_se": "Schweden",
+    "plate_no": "Norwegen",
+    "plate_uk_front": "Großbritannien vorne",
+    "plate_uk_rear": "Großbritannien hinten",
+    "plate_fr": "Frankreich",
+    "plate_nl": "Niederlande",
+    "plate_it": "Italien",
+    "plate_fi": "Finnland",
+    "plate_us_ca": "USA / Kalifornien",
+    "lighting": "Hintergrundbeleuchtung",
+    "glowMode": "Lichtmodus",
+    "glowFixed": "Feste Farbe",
+    "glowEntity": "Licht folgen",
+    "glowColor": "Lichtfarbe",
+    "glowStrength": "Intensität",
+    "lightEntity": "Lichtentität",
+    "rules": "Bedingte Designs",
+    "ruleHint": "Die erste passende Regel gilt. Fehlende Entitäten werden ignoriert. Regeln überschreiben das gewählte Benutzerprofil.",
+    "addRule": "Regel hinzufügen",
+    "removeRule": "Regel entfernen",
+    "conditionState": "Zustand / Wert",
+    "conditionAttribute": "Attribut (optional)",
+    "operator": "Vergleich",
+    "equals": "Gleich",
+    "notEquals": "Ungleich",
+    "above": "Über",
+    "below": "Unter",
+    "overrideName": "Text überschreiben",
+    "overrideDesign": "Design überschreiben",
+    "overrideColor": "Textfarbe überschreiben",
+    "overrideGlow": "Lichtfarbe überschreiben",
+    "overrideStrength": "Intensität überschreiben (%)",
+    "inherit": "Erben / unverändert",
+    "subtitleSection": "Untertitel und Symbol",
+    "subtitle": "Untertitel",
+    "subtitleSize": "Untertitelgröße",
+    "subtitleColor": "Untertitelfarbe",
+    "icon": "Symbol (MDI)",
+    "iconPosition": "Symbolposition",
+    "left": "Links",
+    "right": "Rechts",
+    "iconColor": "Symbolfarbe",
+    "iconSize": "Symbolgröße",
+    "iconHint": "Alle mdi:-Symbole funktionieren in Home Assistant. Die Demo unterstützt die aufgeführten Beispiele.",
+    "animation": "Animation",
+    "animationType": "Effekt",
+    "animationSpeed": "Zyklusdauer (Sekunden)",
+    "rainbow": "RGB-Text",
+    "pulse": "Sanftes Pulsieren",
+    "shine": "Lichtreflex",
+    "scroll": "Laufschrift",
+
     "personalization": "Personalisierung",
     "baseProfile": "Standardschild",
     "profileUser": "Benutzer-ID / Benutzer auswählen",
@@ -612,6 +882,7 @@
         ['solid_black',{}], ['solid_white',{}], ['solid_purple',{}], ['solid_orange',{}],
       ]
     }
+    ,{key:'international',items:[['plate_de',{}],['plate_se',{}],['plate_no',{}],['plate_uk_front',{}],['plate_uk_rear',{}],['plate_fr',{}],['plate_nl',{}],['plate_it',{}],['plate_fi',{}],['plate_us_ca',{}]]}
     ,{key:'premium',items:[['carbon',{}],['aluminum',{}],['gold',{}],['neon',{}]]}
   ];
 
@@ -655,8 +926,11 @@
     return Object.hasOwn(ALIASES,key) ? ALIASES[key] : 'crystal_red';
   };
   // Numberplate artwork is embedded so there are no additional resources to install.
-  const isLicense = v => ['plate_white','plate_yellow','plate_parrot'].includes(normalizeVariant(v));
-  const licenseArtwork = yellow => {
+  const INTERNATIONAL_KEYS=["plate_de", "plate_se", "plate_no", "plate_uk_front", "plate_uk_rear", "plate_fr", "plate_nl", "plate_it", "plate_fi", "plate_us_ca"];
+  const isLicense = v => ['plate_white','plate_yellow','plate_parrot',...INTERNATIONAL_KEYS].includes(normalizeVariant(v));
+  const hasBand = v => isLicense(v)&&!['plate_uk_front','plate_uk_rear','plate_us_ca'].includes(v);
+  const textBounds = v => [hasBand(v)?94:20,v==='plate_fr'||v==='plate_it'?737:801];
+  const licenseArtwork = (yellow,code='DK',options={}) => {
     const stars = Array.from({length:12},(_,i) => {
       const a = i * Math.PI / 6 - Math.PI / 2;
       const x = 48 + Math.cos(a)*25, y = 47 + Math.sin(a)*25;
@@ -667,14 +941,15 @@
       return `<polygon points="${points}" fill="#ffe36b"/>`;
     }).join('');
     const face = yellow ? '#fbd038' : '#f8f8f5';
-    const rim = yellow ? '#222222' : '#b9222c';
+    const rim = code==='DK'&&!yellow ? '#b9222c' : '#222222';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 176">
       <rect x="1.5" y="1.5" width="818" height="173" rx="17" fill="#222222" stroke="#858585" stroke-width="2"/>
       <rect x="6" y="6" width="809" height="164" rx="12" fill="${rim}" stroke="${yellow?'#d8c061':'#d6a5a5'}" stroke-width="1.5"/>
       <rect x="12" y="12" width="797" height="152" rx="6" fill="${face}"/>
       <rect x="15" y="15" width="69" height="146" fill="#193e87"/>
-      ${stars}
-      <text x="49.5" y="137" fill="#ffffff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700">DK</text>
+      ${options.norway?'<rect x="22" y="23" width="55" height="39" fill="#ba0c2f"/><path d="M22 42.5H77M40 23V62" stroke="white" stroke-width="10"/><path d="M22 42.5H77M40 23V62" stroke="#00205b" stroke-width="5"/>':stars}
+      ${options.right?'<rect x="737" y="15" width="69" height="146" fill="#193e87"/>':''}
+      <text x="49.5" y="137" fill="#ffffff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="${code.length>2?25:36}" font-weight="700">${code}</text>
     </svg>`;
     return `data:image/svg+xml,${encodeURIComponent(svg)}`;
   };
@@ -716,7 +991,13 @@
     plate_parrot:svgAsset(`<rect x="1.5" y="1.5" width="818" height="173" rx="17" fill="#222" stroke="#858585" stroke-width="2"/><rect x="6" y="6" width="809" height="164" rx="12" fill="#252525"/><rect x="12" y="12" width="797" height="152" rx="6" fill="#f8f8f5"/><path d="M15 15H245V161H15Z" fill="#fbd038"/><rect x="15" y="15" width="69" height="146" fill="#193e87"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6-Math.PI/2;return `<text x="${48+25*Math.cos(a)}" y="${47+25*Math.sin(a)}" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#ffe36b">★</text>`}).join('')}<text x="49.5" y="137" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700">DK</text>`),
     solid_black:faceArtwork('#141414','#4c4c4c'),solid_white:faceArtwork('#f7f7f5','#666'),solid_purple:faceArtwork('#693f93','#9368b4'),solid_orange:faceArtwork('#c65e19','#f19b50')
   };
-  const asset = v => {const k=normalizeVariant(v);return LICENSE_ASSETS[k] || PATTERN_ASSETS[k] || BUSPLYS_ASSETS[k] || SOLID_ASSETS[k] || EXTRA_ASSETS[k];};
+  const INTERNATIONAL_ASSETS={
+    plate_de:licenseArtwork(false,'D'),plate_se:licenseArtwork(false,'S'),plate_no:licenseArtwork(false,'N',{norway:true}),
+    plate_fr:licenseArtwork(false,'F',{right:true}),plate_it:licenseArtwork(false,'I',{right:true}),plate_nl:licenseArtwork(true,'NL'),plate_fi:licenseArtwork(false,'FIN'),
+    plate_uk_front:faceArtwork('#f8f8f5','#222'),plate_uk_rear:faceArtwork('#fbd038','#222'),
+    plate_us_ca:faceArtwork('#fff','#b7b7b7','<text x="410.5" y="35" text-anchor="middle" fill="#b71b32" font-family="cursive" font-style="italic" font-size="29">California</text>')
+  };
+  const asset = v => {const k=normalizeVariant(v);return LICENSE_ASSETS[k] || PATTERN_ASSETS[k] || BUSPLYS_ASSETS[k] || SOLID_ASSETS[k] || EXTRA_ASSETS[k] || INTERNATIONAL_ASSETS[k];};
   const labelOf = (v,t) => t[normalizeVariant(v)];
 
   const renderVariantGroups = t => VARIANT_GROUPS.map(group => `
@@ -798,14 +1079,31 @@
   const clamp = (v,lo,hi,fallback) => v==null||v===''||!Number.isFinite(Number(v)) ? fallback : Math.min(hi,Math.max(lo,Number(v)));
   const textSource = v => ['fixed','user','entity'].includes(v)?v:'fixed';
   const str = v => String(v??'');
-  const profileFields = ['name','variant','font','letter_spacing','text_color','text_size','outline_width','outline_color','text_source','entity','attribute','prefix','suffix'];
+  const choice=(v,allowed,fallback)=>allowed.includes(v)?v:fallback;
+  const iconOf=v=>/^mdi:[a-z0-9-]+$/.test(str(v))?str(v):'';
+  const ruleFields=['entity','attribute','operator','value','name','variant','text_color','glow_color','glow_strength'];
+  const rulesOf=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').slice(0,30).map(x=>Object.fromEntries(ruleFields.filter(k=>Object.hasOwn(x,k)).map(k=>[k,x[k]]))):[];
+  const matchRule=(r,hass)=>{const st=hass?.states?.[str(r.entity)];if(!st||['unknown','unavailable'].includes(st.state))return false;const val=r.attribute?st.attributes?.[r.attribute]:st.state;if(val==null||typeof val==='object')return false;const a=String(val),b=str(r.value);switch(r.operator){case 'ne':return a!==b;case 'gt':case 'lt':return a.trim()!==''&&b.trim()!==''&&Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&(r.operator==='gt'?Number(a)>Number(b):Number(a)<Number(b));default:return a===b;}};
+  const effectsOf=c=>({subtitle:nameOf(c.subtitle),subtitle_size:clamp(c.subtitle_size,12,48,26),subtitle_color:colorOf(c.subtitle_color),icon:iconOf(c.icon),icon_position:choice(c.icon_position,['left','right'],'left'),icon_color:colorOf(c.icon_color),icon_size:clamp(c.icon_size,24,110,66),glow_mode:choice(c.glow_mode,['none','fixed','entity'],'none'),glow_color:colorOf(c.glow_color)==='auto'?'#36d477':colorOf(c.glow_color),glow_strength:clamp(c.glow_strength,0,100,65),glow_entity:str(c.glow_entity),animation:choice(c.animation,['none','rainbow','pulse','shine','scroll'],'none'),animation_speed:clamp(c.animation_speed,2,30,6)});
+  const glowOf=(c,hass)=>{let color=c.glow_color,strength=c.glow_strength;if(c.glow_mode==='none')strength=0;if(c.glow_mode==='entity'){const st=hass?.states?.[c.glow_entity];if(st?.state!=='on')strength=0;else{const rgb=st.attributes?.rgb_color;if(Array.isArray(rgb)&&rgb.length===3&&rgb.every(x=>Number.isFinite(x)))color='#'+rgb.map(x=>Math.round(clamp(x,0,255,0)).toString(16).padStart(2,'0')).join('');strength*=clamp(st.attributes?.brightness,0,255,255)/255;}}return {color,strength};};
+  const profileFields = ['name','variant','font','letter_spacing','text_color','text_size','outline_width','outline_color','text_source','entity','attribute','prefix','suffix',...Object.keys(effectsOf({}))];
   const profilesOf = v => Array.isArray(v)?v.filter(p=>p&&typeof p.user_id==='string'&&p.user_id).map(p=>Object.fromEntries(['user_id',...profileFields].filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]]))):[];
-  const appearance = (c,hass) => ({...c,name:nameOf(c.name??strings(c.language,hass).defaultName),variant:normalizeVariant(c.variant),font:fontKey(c.font),letter_spacing:spacingOf(c.letter_spacing),text_color:colorOf(c.text_color),text_size:clamp(c.text_size,30,145,undefined),outline_width:clamp(c.outline_width,0,14,undefined),outline_color:colorOf(c.outline_color),text_source:textSource(c.text_source),entity:str(c.entity),attribute:str(c.attribute),prefix:str(c.prefix),suffix:str(c.suffix)});
-  const effectiveConfig = (c,hass) => {const p=c.user_profiles.find(p=>p.user_id===hass?.user?.id);return appearance({...c,...p},hass);};
+  const appearance = (c,hass) => ({...c,...effectsOf(c),name:nameOf(c.name??strings(c.language,hass).defaultName),variant:normalizeVariant(c.variant),font:fontKey(c.font),letter_spacing:spacingOf(c.letter_spacing),text_color:colorOf(c.text_color),text_size:clamp(c.text_size,30,145,undefined),outline_width:clamp(c.outline_width,0,14,undefined),outline_color:colorOf(c.outline_color),text_source:textSource(c.text_source),entity:str(c.entity),attribute:str(c.attribute),prefix:str(c.prefix),suffix:str(c.suffix)});
+  const effectiveConfig = (c,hass) => {const p=c.user_profiles.find(p=>p.user_id===hass?.user?.id);const base={...c,...p};const r=rulesOf(c.design_rules).find(r=>matchRule(r,hass));if(r){for(const k of ['name','variant','text_color','glow_color','glow_strength'])if(r[k]!=null&&r[k]!=='')base[k]=r[k];if(r.name!=null&&r.name!=='')base.text_source='fixed';if(r.glow_color||r.glow_strength!=null&&r.glow_strength!=='')base.glow_mode='fixed';}return appearance(base,hass);};
   const displayedText = (c,hass) => {let value;if(c.text_source==='user')value=hass?.user?.name;else if(c.text_source==='entity'){const state=hass?.states?.[c.entity];if(state&&!['unknown','unavailable'].includes(state.state))value=c.attribute?state.attributes?.[c.attribute]:state.state;}if(value==null||typeof value==='object')return c.name;return nameOf(c.prefix+String(value)+c.suffix);};
   const actionOf = v => {const a=v&&typeof v==='object'?v:{};return {...a,action:['none','navigate','url','more-info','perform-action','call-service'].includes(a.action)?a.action:'none'};};
   const esc = v => str(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const opts = (entries) => entries.map(([v,label])=>`<option value="${esc(v)}">${esc(label)}</option>`).join('');
+  const DEMO_ICONS={
+    'mdi:home':'<path d="M3 11 12 3 21 11 M6 9v12h12V9 M10 21v-7h4v7"/>',
+    'mdi:car':'<path d="M3 15v4h3v-2h12v2h3v-4l-3-7H6Z M5 13h14 M7 16h.1 M17 16h.1"/>',
+    'mdi:star':'<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',
+    'mdi:heart':'<path d="M12 21 4 13C-2 6 7 1 12 7c5-6 14-1 8 6Z"/>',
+    'mdi:music':'<path d="M9 18V5l12-2v13 M9 7l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="16" rx="3.5" ry="2.5"/>',
+    'mdi:lightbulb':'<path d="M8 16c0-3-4-4-4-8a8 8 0 0 1 16 0c0 4-4 5-4 8 M8 18h8 M10 21h4"/>',
+    'mdi:thermometer':'<path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v9"/>',
+    'mdi:account':'<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/>'
+  };
   class Nameplate extends HTMLElement {
     constructor(){ super(); this.attachShadow({mode:'open'}); this._open = false; }
     static getStubConfig(hass){ return {name:strings('auto',hass).defaultName,variant:'crystal_red',id:`nameplate-${Math.random().toString(36).slice(2,10)}`,show_settings:true,letter_spacing:10,font:'classic',language:'auto',text_color:'auto'}; }
@@ -821,7 +1119,8 @@
       if(this._lang!==resolveLanguage(this._config.language,hass)){
         this._render();if(wasOpen&&this._els.gear){this._els.panel.hidden=false;this._els.input.value=this._draft.name;this._els.gear.setAttribute('aria-expanded','true');}return;
       }
-      if(!this._open&&this._active.text_source!=='fixed'&&this._els?.text.textContent!==displayedText(this._active,hass))this._preview();
+      const next=effectiveConfig(this._config,hass);if(JSON.stringify(next)!==JSON.stringify(this._active)){this._load();this._applyConfigAppearance();this._preview();return;}
+      if(!this._open&&this._els&&(this._active.text_source!=='fixed'||this._active.glow_mode==='entity'))this._preview();
     }
     setConfig(config){
       if(!config || typeof config !== 'object') throw new Error(strings(config?.language,this._hass).invalid);
@@ -832,7 +1131,7 @@
     _load(){
       this._active=effectiveConfig(this._config,this._hass);
       // Local legacy overrides must never leak across personalized/dynamic plates.
-      this._localAllowed=!this._config.user_profiles.length&&this._active.text_source==='fixed';
+      this._localAllowed=!this._config.user_profiles.length&&!rulesOf(this._config.design_rules).length&&this._active.text_source==='fixed';
       this._saved={name:this._active.name,variant:this._active.variant};
       if(this._localAllowed)try{const v=JSON.parse(localStorage.getItem(this._key)||localStorage.getItem(this._key.replace(':v1:',':'))||'null');if(v&&typeof v.name==='string'&&typeof v.variant==='string')this._saved={name:nameOf(v.name),variant:normalizeVariant(v.variant)};}catch(_){}
       this._draft={...this._saved};
@@ -863,6 +1162,22 @@
         .plate[data-license="true"] text{fill:#151515;stroke:none;filter:none}
         .plate img,.plate svg{position:absolute;inset:0;width:100%;height:100%;display:block}
         .plate svg{pointer-events:none;overflow:hidden}
+        .plate{border-radius:2.4% / 11%}
+        .plate .subtitle{font-family:var(--lb-nameplate-font);font-weight:600;letter-spacing:2px;stroke:none;filter:none}
+        .plate .plate-icon{display:grid;place-items:center;width:100%;height:100%;font-size:var(--icon-size);color:var(--icon-color)}
+        .plate .plate-icon ha-icon{--mdc-icon-size:var(--icon-size);width:var(--icon-size);height:var(--icon-size)}
+        .plate .plate-icon svg{position:static;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .plate .sweep{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(110deg,transparent 35%,#ffffff50 50%,transparent 65%)}
+        .plate[data-animation=shine] .sweep{display:block;animation:lb-shine var(--duration) ease-in-out infinite}
+        .plate[data-animation=pulse] .content{animation:lb-pulse var(--duration) ease-in-out infinite}
+        .plate[data-animation=rainbow] .main-text{animation:lb-rgb var(--duration) linear infinite}
+        .plate[data-animation=scroll] .content{animation:lb-scroll var(--duration) linear infinite}
+        @keyframes lb-shine{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+        @keyframes lb-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+        @keyframes lb-rgb{0%,100%{fill:#ff5252}25%{fill:#ffde59}50%{fill:#45d99a}75%{fill:#6999ff}}
+        @keyframes lb-scroll{0%{transform:translateX(820px)}100%{transform:translateX(-820px)}}
+        @media(prefers-reduced-motion:reduce){.plate .content,.plate .main-text,.plate .sweep{animation:none!important}.plate .sweep{display:none!important}}
+
         .plate text{font-family:var(--lb-nameplate-font,Impact,'Arial Black','Arial Narrow',system-ui,sans-serif);font-weight:var(--lb-nameplate-weight,900);font-style:var(--lb-nameplate-style,normal);letter-spacing:var(--lb-nameplate-spacing,10px);fill:#fffdf5;stroke:#101010;stroke-width:7;stroke-linejoin:round;paint-order:stroke fill;filter:drop-shadow(0 3px 2px #000b)}
         .gear{position:absolute;top:7px;right:7px;border-radius:9px;width:32px;height:32px;background:#141414c9;border:1px solid #ffffff50;display:grid;place-items:center;z-index:2;opacity:.8;padding:0}
         .gear:hover,.gear[aria-expanded=true]{opacity:1}
@@ -884,7 +1199,7 @@
         <div class="wrap">
           <div class="plate">
             <img class="bg" alt="">
-            <svg viewBox="0 0 821 176" aria-hidden="true"><text x="410.5" y="88" dominant-baseline="central" text-anchor="middle" font-size="118"></text></svg>
+            <svg viewBox="0 0 821 176" aria-hidden="true"><defs><clipPath id="lb-content-clip"><rect class="clip-box" x="20" y="12" width="781" height="152"/></clipPath></defs><g clip-path="url(#lb-content-clip)"><g class="content"><text class="main-text" x="410.5" y="88" dominant-baseline="central" text-anchor="middle" font-size="118"></text><text class="subtitle" x="410.5" y="138" dominant-baseline="central" text-anchor="middle"></text><foreignObject class="icon-box" x="20" y="40" width="66" height="66" visibility="hidden"><div class="plate-icon" xmlns="http://www.w3.org/1999/xhtml"></div></foreignObject></g></g></svg><div class="sweep"></div>
           </div>
           ${this._config.show_settings&&this._localAllowed?`<button class="gear" type="button" aria-label="${t.edit}" title="${t.edit}" aria-expanded="false"><ha-icon icon="mdi:cog"></ha-icon></button>`:''}
           <section class="panel" hidden>
@@ -898,7 +1213,7 @@
         </div>
       </ha-card>`;
       const q = s => r.querySelector(s);
-      this._els = {bg:q('.bg'),text:q('svg text'),plate:q('.plate'),gear:q('.gear'),panel:q('.panel'),input:q('.name'),message:q('.message')};
+      this._els = {bg:q('.bg'),text:q('.main-text'),subtitle:q('.subtitle'),icon:q('.plate-icon'),iconBox:q('.icon-box'),clip:q('.clip-box'),plate:q('.plate'),gear:q('.gear'),panel:q('.panel'),input:q('.name'),message:q('.message')};
       if(this._config.tap_action.action!=='none'&&!this._hass?.demo){const plate=this._els.plate;plate.tabIndex=0;plate.setAttribute('role','button');plate.style.cursor='pointer';plate.addEventListener('click',()=>this._performAction());plate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this._performAction();}});}
       this._els.gear?.addEventListener('click',()=>this._open ? this._close() : this._edit());
       this._els.input?.addEventListener('input',e=>{ this._draft.name = nameOf(e.target.value); this._preview(); });
@@ -911,43 +1226,31 @@
     }
     connectedCallback(){ if(this._els){ this._preview(); requestAnimationFrame(()=>this._fit()); } }
     _fit(){
-      const t = this._els?.text; if(!t) return;
-      t.removeAttribute('textLength');
-      t.removeAttribute('lengthAdjust');
-      try {
-        const base=this._active.text_size??(isLicense(this._draft.variant)?120:118);t.setAttribute('font-size',String(base));
-        const box=t.getBBox(), stroke=this._active.outline_width??(isLicense(this._draft.variant)?0:7);if(box.height+stroke>144)t.setAttribute('font-size',String(Math.max(15,base*(144-stroke)/box.height)));
-        const width = t.getComputedTextLength();
-        const max = isLicense(this._draft.variant) ? 690 : 700;
-        if(width > max){ t.setAttribute('textLength',String(max)); t.setAttribute('lengthAdjust','spacingAndGlyphs'); }
-      } catch(_) {}
+      const t=this._els?.text;if(!t)return;const a=this._active,d=this._draft;
+      const bounds=this._textBounds();const max=Math.max(40,Math.min(isLicense(d.variant)?690:700,bounds[1]-bounds[0]-20));const sub=!!a.subtitle;
+      const fit=(node,size,height,stroke)=>{node.removeAttribute('textLength');node.removeAttribute('lengthAdjust');node.setAttribute('font-size',String(size));try{const box=node.getBBox();if(box.height+stroke>height)node.setAttribute('font-size',String(Math.max(10,size*(height-stroke)/box.height)));if(node.getComputedTextLength()>max){node.setAttribute('textLength',String(max));node.setAttribute('lengthAdjust','spacingAndGlyphs');}}catch(_){} };
+      fit(t,a.text_size??(isLicense(d.variant)?120:118),sub?(d.variant==='plate_us_ca'?78:98):(d.variant==='plate_us_ca'?105:144),a.outline_width??(isLicense(d.variant)?0:7));
+      if(sub)fit(this._els.subtitle,a.subtitle_size,d.variant==='plate_us_ca'?25:42,0);
     }
+    _textBounds(){const a=this._active;const b=textBounds(this._draft.variant);if(a.icon){if(a.icon_position==='right')b[1]-=a.icon_size+14;else b[0]+=a.icon_size+14;}return b;}
     _preview(){
-      if(!this._els) return;
-      const d = this._draft;
-      const {bg,text,plate} = this._els;
-      const license = isLicense(d.variant);
-      plate.dataset.license = String(license);
-      text.ownerSVGElement.setAttribute('viewBox','0 0 821 176');
-      text.setAttribute('x',license?'445':'410.5');
-      text.setAttribute('y','88');
-      text.setAttribute('font-size',String(this._active.text_size??(license?120:118)));
-      const src = asset(d.variant);
-      if(bg.getAttribute('src') !== src) bg.setAttribute('src', src);
-      const t=I18N[this._lang];
-      bg.alt = `${t.title}: ${d.name || t.unnamed} (${labelOf(d.variant,t)})`;
-      const shown=this._active.text_source==='fixed'?d.name:displayedText(this._active,this._hass);
+      if(!this._els)return;
+      const d=this._draft,a=this._active,{bg,text,plate,subtitle,icon,iconBox,clip}=this._els,license=isLicense(d.variant);
+      plate.dataset.license=String(license);plate.dataset.animation=a.animation;plate.style.setProperty('--duration',a.animation_speed+'s');
+      const glow=glowOf(a,this._hass);plate.style.boxShadow=glow.strength?`0 0 ${Math.round(4+glow.strength*.22)}px ${Math.round(glow.strength*.035)}px ${glow.color}${Math.round(glow.strength*2.15).toString(16).padStart(2,'0')}`:'none';
+      const src=asset(d.variant);if(bg.getAttribute('src')!==src)bg.setAttribute('src',src);
+      const t=I18N[this._lang],shown=a.text_source==='fixed'?d.name:displayedText(a,this._hass),color=actualColor(a.text_color,d.variant),outline=a.outline_width??(license?0:7);
       if(text.textContent!==shown)text.textContent=shown;
-      bg.alt=`${t.title}: ${shown||t.unnamed} (${labelOf(d.variant,t)})`;
-      const color=actualColor(this._active.text_color,d.variant);
-      text.style.fill=color;
-      const outline=this._active.outline_width??(license?0:7);
-      text.style.strokeWidth=String(outline);
-      text.style.stroke=outline===0?'none':(this._active.outline_color!=='auto'?this._active.outline_color:(this._active.text_color==='auto'&&color!=='#151515'?'#101010':contrastStroke(color)));
-      plate.setAttribute('aria-label', bg.alt);
-      this._fit();
-      requestAnimationFrame(()=>this._fit());
-      this.shadowRoot.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed', String(normalizeVariant(b.dataset.variant) === d.variant)));
+      bg.alt=`${t.title}: ${shown||t.unnamed} (${labelOf(d.variant,t)})`;plate.setAttribute('aria-label',bg.alt);
+      const b=this._textBounds(),outer=textBounds(d.variant),x=(b[0]+b[1])/2,offset=d.variant==='plate_us_ca'?12:0;
+      clip.setAttribute('x',outer[0]);clip.setAttribute('width',outer[1]-outer[0]);
+      text.setAttribute('x',x);text.setAttribute('y',String((a.subtitle?66:88)+offset));text.style.fill=color;text.style.strokeWidth=String(outline);text.style.stroke=outline===0?'none':(a.outline_color!=='auto'?a.outline_color:(a.text_color==='auto'&&color!=='#151515'?'#101010':contrastStroke(color)));
+      subtitle.textContent=a.subtitle;subtitle.setAttribute('x',x);subtitle.setAttribute('y',String(137+offset));subtitle.style.fill=a.subtitle_color==='auto'?color:a.subtitle_color;
+      iconBox.setAttribute('visibility',a.icon?'visible':'hidden');iconBox.setAttribute('width',a.icon_size);iconBox.setAttribute('height',a.icon_size);iconBox.setAttribute('x',a.icon_position==='right'?outer[1]-a.icon_size:outer[0]);iconBox.setAttribute('y',88-a.icon_size/2+offset);
+      icon.style.setProperty('--icon-size',a.icon_size+'px');icon.style.setProperty('--icon-color',a.icon_color==='auto'?color:a.icon_color);
+      if(icon.dataset.icon!==a.icon){icon.dataset.icon=a.icon;icon.replaceChildren();if(a.icon){if(this._hass?.demo){const paths=DEMO_ICONS[a.icon];if(paths)icon.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;else icon.textContent='?';}else{const el=document.createElement('ha-icon');el.setAttribute('icon',a.icon);icon.append(el);}}}
+      this._fit();requestAnimationFrame(()=>this._fit());
+      this.shadowRoot.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(normalizeVariant(b.dataset.variant)===d.variant)));
     }
     _edit(){
       this._open = true;
@@ -980,6 +1283,10 @@
     }
   }
 
+  const effectFields=[['subtitle','text',''],['subtitle_size','range',26,12,48],['subtitle_color','color','#ffffff'],['icon','text',''],['icon_position','select','left'],['icon_color','color','#ffffff'],['icon_size','range',66,24,110],['glow_mode','select','none'],['glow_color','color','#36d477'],['glow_strength','range',65,0,100],['glow_entity','text',''],['animation','select','none'],['animation_speed','range',6,2,30]];
+  const effectLabels={subtitle:'subtitle',subtitle_size:'subtitleSize',subtitle_color:'subtitleColor',icon:'icon',icon_position:'iconPosition',icon_color:'iconColor',icon_size:'iconSize',glow_mode:'glowMode',glow_color:'glowColor',glow_strength:'glowStrength',glow_entity:'lightEntity',animation:'animationType',animation_speed:'animationSpeed'};
+  const effectControl=(k,t)=>{const [,type,def,min,max]=effectFields.find(f=>f[0]===k);const attr=`data-effect="${k}"`;const options=k==='icon_position'?[['left',t.left],['right',t.right]]:k==='glow_mode'?[['none',t.none],['fixed',t.glowFixed],['entity',t.glowEntity]]:[['none',t.none],['rainbow',t.rainbow],['pulse',t.pulse],['shine',t.shine],['scroll',t.scroll]];return `<label>${t[effectLabels[k]]}${type==='select'?`<select ${attr}>${opts(options)}</select>`:type==='range'?`<output data-effect-output="${k}"></output><input ${attr} type="range" min="${min}" max="${max}" step="1">`:type==='color'?`<input ${attr} type="color" value="${def}">${k==='glow_color'?'':`<span class="check"><input type="checkbox" data-effect-auto="${k}">${t.colorAuto}</span>`}`:`<input ${attr} type="text" ${k==='icon'?'list="lb-icon-examples"':k==='glow_entity'?'list="lb-entities"':''}>`}</label>`;};
+  const effectSection=(t,title,fields)=>`<details class="extra advanced"><summary>${title}</summary><div>${fields.map(k=>effectControl(k,t)).join('')}${fields.includes('icon')?`<datalist id="lb-icon-examples">${Object.keys(DEMO_ICONS).map(k=>`<option value="${k}"></option>`).join('')}</datalist><div class="hint">${t.iconHint}</div>`:''}</div></details>`;
   class Editor extends HTMLElement {
     constructor(){ super(); this.attachShadow({mode:'open'}); }
     set hass(hass){ const first=!this._hass;this._hass=hass; if(this._config && this._lang!==resolveLanguage(this._config.language,hass)){this._render();this._sync();}if(first){this._loadUsers();this._fillLists();} }
@@ -996,7 +1303,7 @@
     _render(){
       this._lang=resolveLanguage(this._config.language,this._hass);
       const t=I18N[this._lang];
-      this.shadowRoot.innerHTML = `<style>${sharedCSS}:host{padding:10px 0}.editor{display:grid;gap:14px}.hint{font-size:12px;color:var(--secondary-text-color,#aaa)}.extra{display:grid;gap:10px;border:1px solid #8294ad30;border-radius:10px;padding:12px}.extra[hidden],.extra [hidden]{display:none!important}.line{display:flex;gap:8px;align-items:center}.line input{flex:1;min-width:0}.line button,.profile-remove{padding:8px;background:transparent;border:1px solid #8294ad55;border-radius:6px}.extra input[type=range]{width:100%;accent-color:#efb96b}.extra input[type=color]{width:100%;height:34px}.extra summary{cursor:pointer;font-weight:600}.extra details>div{display:grid;gap:10px;margin-top:10px}</style>
+      this.shadowRoot.innerHTML = `<style>${sharedCSS}:host{padding:10px 0}.editor{display:grid;gap:14px}.hint{font-size:12px;color:var(--secondary-text-color,#aaa)}.extra{display:grid;gap:10px;border:1px solid #8294ad30;border-radius:10px;padding:12px}.extra[hidden],.extra [hidden]{display:none!important}.line{display:flex;gap:8px;align-items:center}.line input{flex:1;min-width:0}.line button,.profile-remove{padding:8px;background:transparent;border:1px solid #8294ad55;border-radius:6px}.extra input[type=range]{width:100%;accent-color:#efb96b}.extra input[type=color]{width:100%;height:34px}.extra summary{cursor:pointer;font-weight:600}.extra details>div,.advanced>div{display:grid;gap:10px;margin-top:10px}.advanced{display:block}.advanced summary{cursor:pointer}.rule-list{display:grid;gap:8px}.rule-row{display:grid;gap:8px;padding:10px;border:1px solid #8294ad30;border-radius:6px}.rule-row input[type=number]{background:var(--card-background-color,#252525);color:inherit;border:1px solid #8294ad55;border-radius:8px;padding:8px;width:100%}.rule-row button,.rule-add{padding:8px;background:transparent;border:1px solid #8294ad55;border-radius:6px}</style>
       <div class="editor">
         <label>${t.language}<select class="language">${languageOptions(t)}</select></label>
         <div class="extra"><strong>${t.personalization}</strong><select class="profile-scope" aria-label="${t.personalization}"></select><label>${t.profileUser}<div class="line"><input class="profile-id" type="text" list="lb-users" placeholder="user_id"><button class="profile-add" type="button">${t.addProfile}</button></div></label><datalist id="lb-users"></datalist><select class="known-user" aria-label="${t.profileUser}"></select><button class="profile-remove" type="button" hidden>${t.removeProfile}</button><div class="hint">${t.profileHint}</div></div>
@@ -1015,6 +1322,10 @@
           <div class="fonts" role="group" aria-label="${t.chooseFont}">${fontChoices(t)}</div>
         </div>
         <div class="extra"><label>${t.tapAction}<select class="action-kind">${opts([['none',t.none],['navigate',t.navigate],['url',t.url],['more-info',t.moreInfo],['perform-action',t.service]])}</select></label><div class="action-fields" style="display:grid;gap:8px" hidden><label>${t.actionTarget}<input class="action-value" type="text"></label><label class="action-entity-label">${t.serviceEntity}<input class="action-entity" type="text" list="lb-entities"></label><label class="check"><input class="action-confirm" type="checkbox">${t.confirmation}</label></div></div>
+        ${effectSection(t,t.subtitleSection,['subtitle','subtitle_size','subtitle_color','icon','icon_position','icon_color','icon_size'])}
+        ${effectSection(t,t.lighting,['glow_mode','glow_color','glow_strength','glow_entity'])}
+        ${effectSection(t,t.animation,['animation','animation_speed'])}
+        <details class="extra advanced rules"><summary>${t.rules}</summary><div><div class="hint">${t.ruleHint}</div><div class="rule-list"></div><button class="rule-add" type="button">${t.addRule}</button></div></details>
         <label>${t.id}<input class="id" type="text"></label>
         <label class="check"><input class="settings" type="checkbox">${t.showSettings}</label>
         <div class="hint">${t.idHint}</div>
@@ -1022,6 +1333,9 @@
       const r = this.shadowRoot;
       r.querySelector('.profile-scope').addEventListener('change',e=>{this._scope=e.target.value;this._sync();this.dispatchEvent(new CustomEvent('lb-profile-preview',{detail:{user_id:this._scope},bubbles:true,composed:true}));});
       r.querySelector('.known-user').addEventListener('change',e=>{r.querySelector('.profile-id').value=e.target.value;});r.querySelector('.profile-add').addEventListener('click',()=>this._addProfile());r.querySelector('.profile-remove').addEventListener('click',()=>this._removeProfile());
+      r.querySelectorAll('[data-effect]').forEach(el=>el.addEventListener(el.type==='range'||el.type==='color'?'input':'change',()=>this._change(el.dataset.effect,el.type==='range'?Number(el.value):el.value)));
+      r.querySelectorAll('[data-effect-auto]').forEach(el=>el.addEventListener('change',()=>this._change(el.dataset.effectAuto,el.checked?'auto':r.querySelector(`[data-effect="${el.dataset.effectAuto}"]`).value)));
+      r.querySelector('.rule-add').addEventListener('click',()=>this._change('design_rules',[...rulesOf(this._config.design_rules),{entity:'',operator:'eq',value:''}].slice(0,30)));
       r.querySelector('.text-source').addEventListener('change',e=>this._change('text_source',e.target.value));
       for(const k of ['entity','attribute','prefix','suffix'])r.querySelector('.'+k).addEventListener('change',e=>this._change(k,e.target.value));
       r.querySelector('.text-size').addEventListener('input',e=>this._change('text_size',Number(e.target.value)));
@@ -1047,8 +1361,13 @@
       r.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>this._change('variant',normalizeVariant(b.dataset.variant))));
       this._ready = true;
     }
+    _syncRules(){const r=this.shadowRoot,t=I18N[this._lang],rules=rulesOf(this._config.design_rules),list=r.querySelector('.rule-list');const signature=JSON.stringify([this._lang,rules]);if(list.dataset.signature===signature)return;list.dataset.signature=signature;
+      const field=(k,label,val,extra='')=>`<label>${label}<input type="text" data-rule-field="${k}" value="${esc(val)}" ${extra}></label>`;
+      list.innerHTML=rules.map((rule,i)=>`<div class="rule-row" data-index="${i}"><strong>${i+1}.</strong>${field('entity',t.entityId,rule.entity,'list="lb-entities"')}${field('attribute',t.conditionAttribute,rule.attribute)}<label>${t.operator}<select data-rule-field="operator">${opts([['eq',t.equals],['ne',t.notEquals],['gt',t.above],['lt',t.below]])}</select></label>${field('value',t.conditionState,rule.value)}${field('name',t.overrideName,rule.name,`placeholder="${t.inherit}"`)}<label>${t.overrideDesign}<select data-rule-field="variant">${opts([['',t.inherit],...Object.keys(VARIANTS).map(k=>[k,t[k]])])}</select></label>${field('text_color',t.overrideColor,rule.text_color,'placeholder="#ffffff"')}${field('glow_color',t.overrideGlow,rule.glow_color,'placeholder="#36d477"')}<label>${t.overrideStrength}<input type="number" min="0" max="100" data-rule-field="glow_strength" value="${esc(rule.glow_strength)}" placeholder="${t.inherit}"></label><button type="button" class="rule-remove">${t.removeRule}</button></div>`).join('');
+      list.querySelectorAll('.rule-row').forEach(row=>{const i=Number(row.dataset.index);row.querySelector('[data-rule-field=operator]').value=rules[i].operator||'eq';row.querySelector('[data-rule-field=variant]').value=rules[i].variant||'';row.querySelectorAll('[data-rule-field]').forEach(el=>el.addEventListener('change',()=>{const next=rulesOf(this._config.design_rules);next[i]={...next[i],[el.dataset.ruleField]:el.type==='number'&&el.value!==''?Number(el.value):el.value};list.dataset.signature=JSON.stringify([this._lang,next]);this._change('design_rules',next);}));row.querySelector('.rule-remove').addEventListener('click',()=>this._change('design_rules',rulesOf(this._config.design_rules).filter((_,j)=>i!==j)));});}
     _sync(){
       const r = this.shadowRoot, c = this._view();this._syncProfiles();
+      const effects=effectsOf(c);for(const [k,type,def] of effectFields){const el=r.querySelector(`[data-effect="${k}"]`);const val=effects[k];if(el)el.value=val==='auto'&&type==='color'?def:val;const auto=r.querySelector(`[data-effect-auto="${k}"]`);if(auto)auto.checked=val==='auto';const out=r.querySelector(`[data-effect-output="${k}"]`);if(out)out.textContent=val+(k==='animation_speed'?' s':k==='glow_strength'?' %':' px');}this._syncRules();
       const source=textSource(c.text_source);r.querySelector('.text-source').value=source;r.querySelector('.entity-fields').hidden=source!=='entity';r.querySelector('.affix-fields').hidden=source==='fixed';for(const k of ['entity','attribute','prefix','suffix'])r.querySelector('.'+k).value=str(c[k]);
       const size=clamp(c.text_size,30,145,isLicense(c.variant)?120:118),width=clamp(c.outline_width,0,14,isLicense(c.variant)?0:7);r.querySelector('.text-size').value=size;r.querySelector('.size-value').textContent=size+' px';r.querySelector('.outline-width').value=width;r.querySelector('.outline-value').textContent=width+' px';const outline=colorOf(c.outline_color);r.querySelector('.outline-auto').checked=outline==='auto';r.querySelector('.outline-color').value=outline==='auto'?'#101010':outline;
       const a=actionOf(this._config.tap_action),kind=a.action==='call-service'?'perform-action':a.action;r.querySelector('.action-kind').value=kind;r.querySelector('.action-fields').hidden=kind==='none';r.querySelector('.action-entity-label').hidden=kind!=='perform-action';const actionValue=r.querySelector('.action-value');actionValue.value=a.navigation_path||a.url_path||a.entity||a.perform_action||a.service||'';if(kind==='more-info')actionValue.setAttribute('list','lb-entities');else actionValue.removeAttribute('list');r.querySelector('.action-entity').value=typeof a.target?.entity_id==='string'?a.target.entity_id:'';r.querySelector('.action-confirm').checked=!!a.confirmation;
@@ -1093,7 +1412,7 @@
     window.customCards.push({
       type: TAG,
       name: 'LB Nameplate Studio',
-      description: 'Personalized nameplates with 27 designs, user profiles, entity text and tap actions',
+      description: 'Personalized nameplates with 37 designs, user profiles, conditional designs, lighting and animations',
       preview: true
     });
   }
