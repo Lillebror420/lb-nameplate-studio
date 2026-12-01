@@ -1,10 +1,10 @@
 # LB Nameplate Studio
 
-A customizable nameplate and Danish-style license plate card for Home Assistant.
+A customizable nameplate and international license plate-style card for Home Assistant.
 
-![Gallery of all twenty-seven plate designs](screenshots/gallery.png)
+![Gallery of all thirty-seven plate designs](screenshots/gallery.png)
 
-**27 designs · 8 fonts · 5 languages · no extra dependencies**
+**37 designs · 8 fonts · 5 languages · no extra dependencies**
 
 Create personal nameplates, vehicle labels, room signs or decorative dashboard headers. Each design has the same slim proportions and supports free text, including Nordic and German characters. The registration plate designs are decorative, not official vehicle plates.
 
@@ -25,11 +25,11 @@ The project is intended for HACS custom repository installation first. It is not
 
 ### Manual installation
 
-Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.1.0` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
+Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.2.0` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
 
 ## Configuration
 
-Use the visual editor to select a design, font, text color, language, letter spacing, text size, outline, user profiles, dynamic text and tap actions. Changes in the editor appear in the preview and are stored in the dashboard when saved.
+Use the visual editor to select a design, font, text color, language, letter spacing, text size, outline, user profiles, dynamic text, subtitle, icon, backlighting, conditional designs, animation and tap actions. Changes in the editor appear in the preview and are stored in the dashboard when saved.
 
 ![Visual card editor in a standalone preview](screenshots/editor.png)
 
@@ -65,6 +65,20 @@ show_settings: false
 | `prefix`, `suffix` | Empty | Text before/after a dynamic value |
 | `user_profiles` | `[]` | Per-user overrides, matched by Home Assistant user ID |
 | `tap_action` | `action: none` | Optional tap/click action |
+| `subtitle` | Empty | Optional second line (up to 32 Unicode code points) |
+| `subtitle_size` | `26` | Subtitle size, 12–48 SVG units |
+| `subtitle_color` | `auto` | Main text color or quoted HEX color |
+| `icon` | Empty | Optional MDI icon, e.g. `mdi:home` |
+| `icon_position` | `left` | `left` or `right` |
+| `icon_size` | `66` | Icon size, 24–110 SVG units |
+| `icon_color` | `auto` | Main text color or quoted HEX color |
+| `glow_mode` | `none` | `none`, `fixed` or `entity` |
+| `glow_color` | `"#36d477"` | Fixed glow color or fallback for a light without RGB data |
+| `glow_strength` | `65` | Glow strength, 0–100 percent |
+| `glow_entity` | Empty | Light entity for synchronized glow |
+| `animation` | `none` | `none`, `rainbow`, `pulse`, `shine`, `scroll` |
+| `animation_speed` | `6` | Seconds per animation cycle, 2–30 |
+| `design_rules` | `[]` | Ordered list of conditional design overrides |
 
 ### Designs
 
@@ -81,6 +95,21 @@ show_settings: false
 | | | | `solid_orange` |
 
 Special designs: `carbon`, `aluminum`, `gold`, `neon`.
+
+International designs (decorative interpretations fitted to the same 821:176 card proportions):
+
+| Country | Variant |
+| --- | --- |
+| Germany | `plate_de` |
+| Sweden | `plate_se` |
+| Norway | `plate_no` |
+| United Kingdom (front / rear) | `plate_uk_front`, `plate_uk_rear` |
+| France | `plate_fr` |
+| Netherlands | `plate_nl` |
+| Italy | `plate_it` |
+| Finland | `plate_fi` |
+| United States (California) | `plate_us_ca` |
+
 
 Legacy variants `bus_red`, `bus_blue`, `bus_gray`, `bus_yellow`, `bus_green` and the short aliases `red`, `blue`, `gray`, `yellow`, `green` still select the corresponding crystal designs. Existing configurations do not need to be changed.
 
@@ -122,6 +151,56 @@ suffix: " °C"
 text_size: 95
 outline_width: 0
 ```
+
+### Subtitle, icons, lighting and animation
+
+Open the corresponding expandable sections in the visual editor. The main text and subtitle have separate sizes and colors; text is fitted to the space left by the optional icon and any registration plate bands. Home Assistant renders the selected MDI icon. The standalone demo renders eight representative icons (`mdi:home`, `mdi:car`, `mdi:star`, `mdi:heart`, `mdi:music`, `mdi:lightbulb`, `mdi:thermometer`, `mdi:account`); other valid icon names can be configured but show a placeholder in the demo.
+
+```yaml
+type: custom:lb-nameplate-studio
+name: Living room
+variant: busplys_green
+subtitle: Home Assistant
+subtitle_size: 26
+icon: mdi:home
+icon_position: left
+glow_mode: entity
+glow_entity: light.living_room
+glow_color: "#36d477"
+glow_strength: 65
+animation: shine
+animation_speed: 8
+show_settings: false
+```
+
+Backlighting is a visual effect only. It never changes the light. In entity mode the glow follows the light's on/off state, RGB color (if available) and brightness. An unavailable or off light disables the glow. Fixed mode uses the configured color and strength. All animation modes respect the browser's reduced-motion preference.
+
+### Conditional designs
+
+Create rules in the visual editor or YAML. Rules are evaluated from top to bottom; the first matching rule overrides the relevant user profile or default plate. A rule can change the name (which switches that rule to fixed text), variant, text color, glow color and/or glow strength. Unspecified fields are inherited. Use `eq` (equals), `ne` (not equal), `gt` (numeric greater than) or `lt` (numeric less than). Optional `attribute` selects an entity attribute instead of its state. Missing, unknown and unavailable entities do not match. If no rules match, the usual profile or default design is displayed. The optional local gear is disabled for conditional plates.
+
+```yaml
+type: custom:lb-nameplate-studio
+name: Away
+variant: solid_gray
+show_settings: false
+design_rules:
+  - entity: person.alex
+    operator: eq
+    value: home
+    name: Welcome home
+    variant: busplys_green
+    text_color: "#FFFFFF"
+    glow_color: "#35D477"
+    glow_strength: 65
+  - entity: sensor.living_room_temperature
+    operator: gt
+    value: 25
+    name: Warm room
+    variant: solid_red
+```
+
+The Live Demo includes sample presence, temperature, RGB light state and color controls. Replace demo entity IDs with real entities in Home Assistant. Lighting and rule changes in the demo are simulated.
 
 ### Tap actions
 
@@ -167,7 +246,7 @@ Switching the UI language does not translate your nameplate text.
 
 The optional gear menu changes the name and design in the current browser only. Font, spacing, text color and language are configured in the dashboard editor. Locally saved names and designs override the dashboard defaults for the same card ID. To clear an override, open the gear menu, select Reset and Save. Keep IDs unique if you use multiple cards. Disable the gear if you want a clean, decorative plate.
 
-For personalized or dynamic plates, the local gear and old browser overrides are disabled so that the dashboard configuration takes precedence. Ordinary fixed-text cards keep the legacy gear behavior. All artwork is embedded in the module. The card reads only Home Assistant frontend data for configured entities and current users; the editor may request the HA user list as an admin. It makes no external requests unless the user explicitly triggers an external URL action.
+For personalized, dynamic or conditional plates, the local gear and old browser overrides are disabled so that the dashboard configuration takes precedence. Ordinary fixed-text cards keep the legacy gear behavior. All artwork is embedded in the module. The card reads only Home Assistant frontend data for configured entities and current users; the editor may request the HA user list as an admin. It makes no external requests unless the user explicitly triggers an external URL action.
 
 ## Updating from a private 0.1.x build
 
@@ -175,7 +254,7 @@ Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing
 
 ## Compatibility and support
 
-The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. The earlier 1.0.3 release was installed successfully via the Home Assistant marketplace. New 1.1.0 features have been tested with mocked Home Assistant frontend data; live installation and action execution remain to be verified. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
+The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. The earlier 1.0.3 release was installed successfully via the Home Assistant marketplace. Version 1.2.0 features have been tested with mocked Home Assistant frontend data in Chromium; live Home Assistant installation, native icon rendering and action execution remain to be verified. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
 
 [Report an issue](https://github.com/Lillebror420/lb-nameplate-studio/issues) · [Changelog](CHANGELOG.md)
 

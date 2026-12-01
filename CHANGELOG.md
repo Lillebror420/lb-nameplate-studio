@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- Add optional fixed-color backlighting or RGB/brightness synchronization with a light entity.
+- Add ordered conditional design rules based on entity states and attributes, with fallback to the active user profile or default plate.
+- Add a second line of text and optional MDI icon with independent size, color and placement.
+- Add ten international license plate-inspired designs (37 designs total), retaining the existing aspect ratio.
+- Add RGB text, pulse, light sweep and scrolling animations with adjustable cycle duration and reduced-motion support.
+- Group the new editor settings into collapsible sections and update all five translations.
+- Update the live demo, simulated entities, YAML export, gallery, documentation and smoke tests.
+- Retain one self-contained public JavaScript resource and all previous variant keys.
+
 ## 1.1.0
 
 - Add user-ID-based profiles with inherited defaults and a visual profile editor.
