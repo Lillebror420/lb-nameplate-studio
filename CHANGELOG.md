@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- Add user-ID-based profiles with inherited defaults and a visual profile editor.
+- Display signed-in user names, entity states or attributes with optional prefix/suffix and fixed-text fallback.
+- Add adjustable text size and outline width/color, including no outline.
+- Add tap actions: navigation, HTTP(S) URL, entity more-info and Home Assistant service calls with optional confirmation.
+- Add ten designs: carbon fiber, brushed aluminum, black and gold, neon blue, Danish mixed plate, vintage black plate, and four new solid colors (27 total).
+- Update all five translations, live demo, YAML export, gallery and documentation. Demo users and entities are simulated; no real actions execute.
+- Preserve prior variants and configuration aliases; local overrides are disabled when profiles or dynamic text are used.
+
+
 ## 1.0.3 — Bus upholstery designs
 
 - Added five newly generated bus upholstery designs in red, blue, gray, yellow and green.

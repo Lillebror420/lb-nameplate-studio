@@ -2,9 +2,9 @@
 
 A customizable nameplate and Danish-style license plate card for Home Assistant.
 
-![Gallery of all seventeen plate designs](screenshots/gallery.png)
+![Gallery of all twenty-seven plate designs](screenshots/gallery.png)
 
-**17 designs · 8 fonts · 5 languages · no extra dependencies**
+**27 designs · 8 fonts · 5 languages · no extra dependencies**
 
 Create personal nameplates, vehicle labels, room signs or decorative dashboard headers. Each design has the same slim proportions and supports free text, including Nordic and German characters. The registration plate designs are decorative, not official vehicle plates.
 
@@ -25,11 +25,11 @@ The project is intended for HACS custom repository installation first. It is not
 
 ### Manual installation
 
-Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.0.3` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
+Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.1.0` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
 
 ## Configuration
 
-Use the visual editor to select a design, font, text color, language and letter spacing. Changes in the editor appear in the preview and are stored in the dashboard when saved.
+Use the visual editor to select a design, font, text color, language, letter spacing, text size, outline, user profiles, dynamic text and tap actions. Changes in the editor appear in the preview and are stored in the dashboard when saved.
 
 ![Visual card editor in a standalone preview](screenshots/editor.png)
 
@@ -49,13 +49,22 @@ show_settings: false
 | --- | --- | --- |
 | `type` | Required | `custom:lb-nameplate-studio` |
 | `name` | Localized placeholder | Free text, up to 32 Unicode code points |
-| `variant` | `busplys_red` | `crystal_red` | Plate design key, see below |
+| `variant` | `crystal_red` | Plate design key, see below |
 | `font` | `classic` | Font preset |
 | `letter_spacing` | `10` | Spacing in SVG design units (0–30, UI step 0.5); scales with card width |
 | `text_color` | `auto` | Automatic (dark on license plates, off-white otherwise), or a quoted HEX color such as `"#FF8800"`. Presets and a color picker are available in the visual editor. |
 | `language` | `auto` | UI language, not the plate text |
 | `id` | `navneskilt` if omitted in YAML | Unique ID per card for local storage; newly added visual cards receive a generated ID |
-| `show_settings` | `true` | Show the small settings gear on the plate |
+| `show_settings` | `true` | Show the local settings gear on ordinary fixed-text plates |
+| `text_size` | Automatic (118 or 120) | Text size in SVG units, 30–145; long or tall text is fitted |
+| `outline_width` | Automatic (0 on EU plates, 7 elsewhere) | Outline width, 0–14; 0 disables the outline |
+| `outline_color` | `auto` | Automatic contrasting outline or quoted HEX color |
+| `text_source` | `fixed` | `fixed`, `user` (signed-in user's name), or `entity` |
+| `entity` | — | Entity ID for dynamic text |
+| `attribute` | — | Optional state attribute instead of the entity state |
+| `prefix`, `suffix` | Empty | Text before/after a dynamic value |
+| `user_profiles` | `[]` | Per-user overrides, matched by Home Assistant user ID |
+| `tap_action` | `action: none` | Optional tap/click action |
 
 ### Designs
 
@@ -66,8 +75,74 @@ show_settings: false
 | `busplys_gray` | `crystal_gray` | | `solid_gray` |
 | `busplys_yellow` | `crystal_yellow` | | `solid_yellow` |
 | `busplys_green` | `crystal_green` | | `solid_green` |
+| | | `plate_parrot` | `solid_black` |
+| | | `plate_vintage` | `solid_white` |
+| | | | `solid_purple` |
+| | | | `solid_orange` |
+
+Special designs: `carbon`, `aluminum`, `gold`, `neon`.
 
 Legacy variants `bus_red`, `bus_blue`, `bus_gray`, `bus_yellow`, `bus_green` and the short aliases `red`, `blue`, `gray`, `yellow`, `green` still select the corresponding crystal designs. Existing configurations do not need to be changed.
+
+### Personalization by Home Assistant user
+
+The card matches the signed-in user's `hass.user.id` against `user_profiles`. In the visual editor, use **Personalization** to choose a known user (the full user list requires an administrator), or enter a user ID, then select **Add user**. Choose the profile to edit its name, design, font, text color, spacing, text size, outline and text source. Other properties are inherited from the default plate. Select **Default plate** to edit the fallback. The profiles are part of the dashboard configuration, not browser-specific settings.
+
+```yaml
+type: custom:lb-nameplate-studio
+name: Welcome
+variant: crystal_green
+show_settings: false
+user_profiles:
+  - user_id: REPLACE_WITH_REAL_USER_ID
+    name: Alex
+    variant: busplys_blue
+    font: serif
+    text_size: 100
+    outline_width: 4
+    outline_color: "#101010"
+  - user_id: REPLACE_WITH_ANOTHER_USER_ID
+    text_source: user
+    variant: gold
+```
+
+A profile can be removed in the editor. Users without a matching profile see the default. The real HA preview shows the signed-in user's plate; the standalone demo lets you switch sample users. Profiles are presentation preferences, not access control, and dashboard visibility or backend permissions remain unchanged.
+
+### Dynamic text
+
+Use the signed-in user's name, or display an entity state or attribute. Entity changes update the plate automatically. The configured `name` is the fallback if the entity is missing, unknown or unavailable, or its attribute is missing or not a scalar value. Add a prefix or suffix if desired. Entity values are displayed as text, not templates or HTML. The existing 32-character limit applies.
+
+```yaml
+type: custom:lb-nameplate-studio
+name: Temperature
+variant: aluminum
+text_source: entity
+entity: sensor.living_room_temperature
+suffix: " °C"
+text_size: 95
+outline_width: 0
+```
+
+### Tap actions
+
+Actions apply to the whole card, independently of profiles. Choose **None**, **Navigate**, **Open URL**, **More info**, or **Perform action** in the visual editor. Navigation accepts a dashboard path beginning with `/`, URLs must use HTTP or HTTPS, and More info opens the selected entity (or the dynamic text entity). For service calls, the editor supports a service name, optional target entity, and confirmation. Advanced service data and target objects can be set using YAML.
+
+```yaml
+tap_action:
+  action: navigate
+  navigation_path: /dashboard-home/living-room
+```
+
+```yaml
+tap_action:
+  action: perform-action
+  perform_action: light.toggle
+  target:
+    entity_id: light.living_room
+  confirmation: true
+```
+
+A service action is confirmation-enabled by default when configured in the visual editor. Actions run using the current user's Home Assistant permissions. The demo never executes real actions; replace example user IDs and entity IDs with your own when copying its YAML.
 
 ### Fonts
 
@@ -92,15 +167,15 @@ Switching the UI language does not translate your nameplate text.
 
 The optional gear menu changes the name and design in the current browser only. Font, spacing, text color and language are configured in the dashboard editor. Locally saved names and designs override the dashboard defaults for the same card ID. To clear an override, open the gear menu, select Reset and Save. Keep IDs unique if you use multiple cards. Disable the gear if you want a clean, decorative plate.
 
-The card makes no external network requests and requires no entity access. It only stores optional local name/design overrides in browser local storage. All artwork is embedded in the module.
+For personalized or dynamic plates, the local gear and old browser overrides are disabled so that the dashboard configuration takes precedence. Ordinary fixed-text cards keep the legacy gear behavior. All artwork is embedded in the module. The card reads only Home Assistant frontend data for configured entities and current users; the editor may request the HA user list as an admin. It makes no external requests unless the user explicitly triggers an external URL action.
 
 ## Updating from a private 0.1.x build
 
-Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing the new module. Do not load both versions together: they register the same custom element. Your existing YAML type, variants and explicit IDs are supported. Existing locally saved preferences remain in the browser.
+Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing the new module. Do not load both versions together: they register the same custom element. Your existing YAML type, variants and explicit IDs are supported. Existing locally saved preferences remain in the browser; the public artwork differs from the original private images. For the new upholstery designs, select a `busplys_*` variant.
 
 ## Compatibility and support
 
-The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. Installation through a live Home Assistant/HACS instance is still to be verified for this first public release. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
+The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. The earlier 1.0.3 release was installed successfully via the Home Assistant marketplace. New 1.1.0 features have been tested with mocked Home Assistant frontend data; live installation and action execution remain to be verified. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
 
 [Report an issue](https://github.com/Lillebror420/lb-nameplate-studio/issues) · [Changelog](CHANGELOG.md)
 

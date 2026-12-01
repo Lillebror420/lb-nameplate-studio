@@ -24,4 +24,13 @@ for (const color of ['red','blue','gray','yellow','green']) {
   assert.ok(code.includes(`"busplys_${color}":"data:image/webp;base64,`));
   assert.ok(code.includes(`'bus_${color}':'crystal_${color}'`));
 }
+assert.equal(Card.getVariants().flatMap(g=>g.variants).length,27);
+assert.equal(new Set(Card.getVariants().flatMap(g=>g.variants)).size,27);
+const card=Object.create(Card.prototype);card._render=()=>{};
+card.hass={language:'en',user:{id:'a',name:'Alex'},states:{}};
+card.setConfig({name:'Default',variant:'bus_green',user_profiles:[{user_id:'b',name:'Sam',variant:'gold',text_size:80,outline_width:0}]});
+assert.equal(card._active.variant,'crystal_green');assert.equal(card._active.name,'Default');assert.equal(card._localAllowed,false);
+card.hass={language:'en',user:{id:'b',name:'Sam'},states:{}};
+assert.equal(card._active.variant,'gold');assert.equal(card._active.name,'Sam');assert.equal(card._active.text_size,80);assert.equal(card._active.outline_width,0);
+card.hass={language:'en',user:{id:'c',name:'Guest'},states:{}};assert.equal(card._active.name,'Default');
 console.log('Smoke checks passed');
