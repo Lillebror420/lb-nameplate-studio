@@ -19,4 +19,9 @@ assert.equal(ctx.window.customCards.length,1);
 assert.ok(!code.includes('/local/lb-nameplate/'));
 const manifest=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../hacs.json'),'utf8'));
 assert.equal(manifest.filename,'lb-nameplate-studio.js');
+for (const color of ['red','blue','gray','yellow','green']) {
+  assert.ok(code.includes(`['busplys_${color}',`));
+  assert.ok(code.includes(`"busplys_${color}":"data:image/webp;base64,`));
+  assert.ok(code.includes(`'bus_${color}':'crystal_${color}'`));
+}
 console.log('Smoke checks passed');

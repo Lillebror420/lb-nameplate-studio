@@ -17,7 +17,7 @@ const previewId='lb-demo-'+(globalThis.crypto?.randomUUID?.()||Math.random().toS
 function clearPreviewOverride(){try{localStorage.removeItem('lb-nameplate-studio:v1:'+previewId);localStorage.removeItem('lb-nameplate-studio:'+previewId);}catch{}}
 function mockHass(){return {language:browserLang(),locale:{language:browserLang()}};}
 function tr(key){const l=effective(config.language);return concise[l][key]??translations[l][keys.indexOf(key)];}
-const variantKeys=['crystal_red','crystal_blue','crystal_gray','crystal_yellow','crystal_green','plate_white','plate_yellow','solid_red','solid_blue','solid_gray','solid_yellow','solid_green'];
+const variantKeys=['busplys_red','busplys_blue','busplys_gray','busplys_yellow','busplys_green','crystal_red','crystal_blue','crystal_gray','crystal_yellow','crystal_green','plate_white','plate_yellow','solid_red','solid_blue','solid_gray','solid_yellow','solid_green'];
 function makePlate(v,name,font,id){const c=document.createElement('lb-nameplate-studio');c.hass=mockHass();c.setConfig({...defaults,variant:v,name,font,id,show_settings:false});return c;}
 // Pull the localized design names from the real card editor, not duplicate its translations.
 const tiles=new Map();for(const v of variantKeys){const b=document.createElement('button');b.type='button';b.dataset.variant=v;const c=makePlate(v,v.startsWith('plate')?'LB 12 345':'LILLEBROR','modern','lb-demo-gallery-'+v);const label=document.createElement('span');label.className='gallerylabel';b.append(c,label);b.addEventListener('click',()=>{update({...config,variant:v},true);$('#studio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});$('#designs').append(b);tiles.set(v,{b,label});}

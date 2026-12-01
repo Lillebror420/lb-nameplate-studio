@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3 — Bus upholstery designs
+
+- Added five newly generated bus upholstery designs in red, blue, gray, yellow and green.
+- Separate translated category in the card editor and local settings; available in the live demo and preview gallery.
+- Same slim proportions and existing typography and color controls.
+- New `busplys_*` keys preserve all `crystal_*` variants and legacy aliases.
+- All 17 backgrounds are self-contained in the JavaScript module.
+
 ## 1.0.2 — Crystal design names
 
 - Renamed crystal designs in all five languages, the live demo and documentation.
