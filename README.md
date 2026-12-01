@@ -96,7 +96,7 @@ The card makes no external network requests and requires no entity access. It on
 
 ## Updating from a private 0.1.x build
 
-Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing the new module. Do not load both versions together: they register the same custom element. Your existing YAML type, variants and explicit IDs are supported. Existing locally saved preferences remain in the browser; the public artwork differs from the original private images. For the new upholstery designs, select a `busplys_*` variant.
+Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing the new module. Do not load both versions together: they register the same custom element. Your existing YAML type, variants and explicit IDs are supported. Existing locally saved preferences remain in the browser.
 
 ## Compatibility and support
 
