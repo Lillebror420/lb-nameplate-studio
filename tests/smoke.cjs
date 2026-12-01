@@ -24,13 +24,17 @@ for (const color of ['red','blue','gray','yellow','green']) {
   assert.ok(code.includes(`"busplys_${color}":"data:image/webp;base64,`));
   assert.ok(code.includes(`'bus_${color}':'crystal_${color}'`));
 }
-assert.equal(Card.getVariants().flatMap(g=>g.variants).length,27);
-assert.equal(new Set(Card.getVariants().flatMap(g=>g.variants)).size,27);
-const card=Object.create(Card.prototype);card._render=()=>{};
+assert.equal(Card.getVariants().flatMap(g=>g.variants).length,37);
+assert.equal(new Set(Card.getVariants().flatMap(g=>g.variants)).size,37);
+const card=Object.create(Card.prototype);card._render=()=>{card._lang='en';};card._applyConfigAppearance=()=>{};card._preview=()=>{};
 card.hass={language:'en',user:{id:'a',name:'Alex'},states:{}};
 card.setConfig({name:'Default',variant:'bus_green',user_profiles:[{user_id:'b',name:'Sam',variant:'gold',text_size:80,outline_width:0}]});
 assert.equal(card._active.variant,'crystal_green');assert.equal(card._active.name,'Default');assert.equal(card._localAllowed,false);
 card.hass={language:'en',user:{id:'b',name:'Sam'},states:{}};
 assert.equal(card._active.variant,'gold');assert.equal(card._active.name,'Sam');assert.equal(card._active.text_size,80);assert.equal(card._active.outline_width,0);
 card.hass={language:'en',user:{id:'c',name:'Guest'},states:{}};assert.equal(card._active.name,'Default');
+card.setConfig({name:'Default',variant:'crystal_green',design_rules:[{entity:'person.a',operator:'eq',value:'home',name:'HOME',variant:'solid_green',glow_strength:75},{entity:'sensor.temp',operator:'gt',value:25,name:'HOT',variant:'solid_red'}]});
+card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'home'},'sensor.temp':{state:'29'}}};assert.equal(card._active.name,'HOME');assert.equal(card._active.glow_mode,'fixed');assert.equal(card._active.glow_strength,75);
+card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'not_home'},'sensor.temp':{state:'29'}}};assert.equal(card._active.name,'HOT');
+card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'unavailable'},'sensor.temp':{state:'unknown'}}};assert.equal(card._active.name,'Default');
 console.log('Smoke checks passed');
