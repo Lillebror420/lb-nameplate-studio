@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — Crystal design names
+
+- Renamed crystal designs in all five languages, the live demo and documentation.
+- New `crystal_*` variant keys; legacy `bus_*` and short color aliases remain supported.
+- Artwork and existing card settings are unchanged.
+
 ## 1.0.1 — Text color
 
 - Text color selector in the visual editor with automatic defaults, eight presets, native color picker and HEX input.

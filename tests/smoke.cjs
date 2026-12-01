@@ -11,6 +11,7 @@ assert.equal(ctx.window.customCards.length,1);
 const Card=definitions.get('lb-nameplate-studio');
 assert.equal(Card.getStubConfig({language:'da'}).name,'DIT NAVN');
 assert.equal(Card.getStubConfig().text_color,'auto');
+assert.equal(Card.getStubConfig().variant,'crystal_red');
 assert.equal(Card.getStubConfig({language:'fr'}).name,'YOUR NAME');
 assert.notEqual(Card.getStubConfig().id,Card.getStubConfig().id);
 vm.runInNewContext(code,ctx);
