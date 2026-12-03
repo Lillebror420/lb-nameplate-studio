@@ -26,7 +26,7 @@ for (const color of ['red','blue','gray','yellow','green']) {
 }
 assert.equal(Card.getVariants().flatMap(g=>g.variants).length,37);
 assert.equal(new Set(Card.getVariants().flatMap(g=>g.variants)).size,37);
-const card=Object.create(Card.prototype);card._render=()=>{card._lang='en';};card._applyConfigAppearance=()=>{};card._preview=()=>{};
+const card=Object.create(Card.prototype);card._render=()=>{card._lang=card._config?.language==='da'?'da':card._hass?.language||'en';};card._applyConfigAppearance=()=>{};card._preview=()=>{};
 card.hass={language:'en',user:{id:'a',name:'Alex'},states:{}};
 card.setConfig({name:'Default',variant:'bus_green',user_profiles:[{user_id:'b',name:'Sam',variant:'gold',text_size:80,outline_width:0}]});
 assert.equal(card._active.variant,'crystal_green');assert.equal(card._active.name,'Default');assert.equal(card._localAllowed,false);
@@ -37,6 +37,17 @@ card.setConfig({name:'Default',variant:'crystal_green',design_rules:[{entity:'pe
 card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'home'},'sensor.temp':{state:'29'}}};assert.equal(card._active.name,'HOME');assert.equal(card._active.glow_mode,'fixed');assert.equal(card._active.glow_strength,75);
 card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'not_home'},'sensor.temp':{state:'29'}}};assert.equal(card._active.name,'HOT');
 card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'unavailable'},'sensor.temp':{state:'unknown'}}};assert.equal(card._active.name,'Default');
+// Native dynamic subtitle and presence-based styles.
+const presence = state=>({language:'da',user:{id:'b'},states:state===null?{}:{'person.a':{state,attributes:{friendly_name:'Alex'}}}});
+card.hass=presence('home');
+card.setConfig({language:'da',name:'Alex',entity:'person.a',variant:'busplys_green',subtitle_source:'entity',glow_mode:'fixed',glow_color:'#36d477',glow_strength:44,design_rules:[{entity:'person.a',operator:'ne',value:'home',variant:'busplys_red',glow_color:'#ff3030'}]});
+for(const [state,label] of [['home','Hjemme'],['not_home','Ude'],['away','Ude'],['unknown','Ukendt'],['unavailable','Utilgængelig'],['KIF','KIF'],['IAT','IAT'],[null,'Utilgængelig']]){
+  card.hass=presence(state);
+  assert.equal(card._active.name,'Alex');assert.equal(card._active.subtitle,label);assert.equal(card._active.variant,state==='home'?'busplys_green':'busplys_red');assert.equal(card._active.glow_color,state==='home'?'#36d477':'#ff3030');assert.equal(card._active.glow_strength,44);
+}
+card.setConfig({name:'Alex',language:'da',subtitle:'Fixed',subtitle_source:'entity',subtitle_entity:'person.a',subtitle_attribute:'friendly_name',design_rules:[{entity:'person.a',operator:'eq',value:'unknown',subtitle:'Override'}]});
+card.hass=presence('home');assert.equal(card._active.subtitle,'Alex');card.hass=presence('unknown');assert.equal(card._active.subtitle,'Override');
+card.setConfig({name:'Alex',subtitle:'Static'});card.hass=presence('away');assert.equal(card._active.subtitle,'Static');
 console.log('Smoke checks passed');
 
 // Release version must agree across the public entry points.

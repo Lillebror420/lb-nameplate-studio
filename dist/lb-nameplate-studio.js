@@ -1,7 +1,7 @@
-/* LB Nameplate Studio | v1.2.0 | MIT | github.com/Lillebror420/lb-nameplate-studio */
+/* LB Nameplate Studio | v1.2.1 | MIT | github.com/Lillebror420/lb-nameplate-studio */
 (() => {
   'use strict';
-  const VERSION = '1.2.0';
+  const VERSION = '1.2.1';
   const TAG = 'lb-nameplate-studio';
   const EDITOR = 'lb-nameplate-studio-editor';
 
@@ -27,7 +27,7 @@
     "glowStrength": "Lysstyrke",
     "lightEntity": "Lys-entity",
     "rules": "Betingede designs",
-    "ruleHint": "Første matchende regel vinder; manglende entities ignoreres. Regler tilsidesætter den valgte brugerprofil.",
+    "ruleHint": "Første matchende regel vinder. Ukendt og utilgængelig kan matches med lig med / ikke lig med. Manglende entity behandles som unavailable; manglende attributter ignoreres. Regler tilsidesætter brugerprofilen.",
     "addRule": "Tilføj regel",
     "removeRule": "Fjern regel",
     "conditionState": "Tilstand / værdi",
@@ -61,7 +61,6 @@
     "pulse": "Blød puls",
     "shine": "Lysskær",
     "scroll": "Rulletekst",
-
     "personalization": "Personalisering",
     "baseProfile": "Standardskilt",
     "profileUser": "Bruger-ID / vælg bruger",
@@ -168,7 +167,16 @@
     "colorYellow": "Gul",
     "colorPurple": "Lilla",
     "colorOrange": "Orange",
-    "colorInvalid": "Indtast en HEX-farve med seks cifre, f.eks. #FF8800."
+    "colorInvalid": "Indtast en HEX-farve med seks cifre, f.eks. #FF8800.",
+    "subtitleSource": "Undertekstkilde",
+    "subtitleEntity": "Undertekst-entity (valgfri)",
+    "subtitleAttribute": "Undertekstattribut (valgfri)",
+    "subtitleHint": "Bruger hovedtekstens entity, hvis feltet er tomt. Personstatus oversættes automatisk.",
+    "overrideSubtitle": "Tilsidesæt undertekst",
+    "statusHome": "Hjemme",
+    "statusAway": "Ude",
+    "statusUnknown": "Ukendt",
+    "statusUnavailable": "Utilgængelig"
   },
   "en": {
     "international": "International plates",
@@ -190,7 +198,7 @@
     "glowStrength": "Intensity",
     "lightEntity": "Light entity",
     "rules": "Conditional designs",
-    "ruleHint": "First matching rule wins; missing entities are ignored. Rules override the selected user profile.",
+    "ruleHint": "First matching rule wins. Unknown and unavailable can match equals / does not equal. A missing entity is treated as unavailable; missing attributes are ignored. Rules override the user profile.",
     "addRule": "Add rule",
     "removeRule": "Remove rule",
     "conditionState": "State / value",
@@ -224,7 +232,6 @@
     "pulse": "Gentle pulse",
     "shine": "Light sweep",
     "scroll": "Scrolling text",
-
     "personalization": "Personalization",
     "baseProfile": "Default plate",
     "profileUser": "User ID / select user",
@@ -331,7 +338,16 @@
     "colorYellow": "Yellow",
     "colorPurple": "Purple",
     "colorOrange": "Orange",
-    "colorInvalid": "Enter a six-digit HEX color, e.g. #FF8800."
+    "colorInvalid": "Enter a six-digit HEX color, e.g. #FF8800.",
+    "subtitleSource": "Subtitle source",
+    "subtitleEntity": "Subtitle entity (optional)",
+    "subtitleAttribute": "Subtitle attribute (optional)",
+    "subtitleHint": "Uses the main text entity if empty. Person states are translated automatically.",
+    "overrideSubtitle": "Override subtitle",
+    "statusHome": "Home",
+    "statusAway": "Away",
+    "statusUnknown": "Unknown",
+    "statusUnavailable": "Unavailable"
   },
   "nb": {
     "international": "Internasjonale skilt",
@@ -353,7 +369,7 @@
     "glowStrength": "Lysstyrke",
     "lightEntity": "Lysentitet",
     "rules": "Betingede design",
-    "ruleHint": "Første regel som passer, vinner. Manglende entiteter ignoreres. Regler overstyrer valgt brukerprofil.",
+    "ruleHint": "Første treffende regel vinner. Ukjent og utilgjengelig kan samsvare med lik / ulik. Manglende entitet behandles som unavailable; manglende attributter ignoreres. Regler overstyrer brukerprofilen.",
     "addRule": "Legg til regel",
     "removeRule": "Fjern regel",
     "conditionState": "Tilstand / verdi",
@@ -387,7 +403,6 @@
     "pulse": "Myk puls",
     "shine": "Lyssveip",
     "scroll": "Rulletekst",
-
     "personalization": "Personalisering",
     "baseProfile": "Standardskilt",
     "profileUser": "Bruker-ID / velg bruker",
@@ -494,7 +509,16 @@
     "colorYellow": "Gul",
     "colorPurple": "Lilla",
     "colorOrange": "Oransje",
-    "colorInvalid": "Angi en HEX-farge med seks sifre, f.eks. #FF8800."
+    "colorInvalid": "Angi en HEX-farge med seks sifre, f.eks. #FF8800.",
+    "subtitleSource": "Undertekstkilde",
+    "subtitleEntity": "Undertekst-entitet (valgfri)",
+    "subtitleAttribute": "Undertekstattributt (valgfri)",
+    "subtitleHint": "Bruker hovedtekstens entitet hvis feltet er tomt. Personstatus oversettes automatisk.",
+    "overrideSubtitle": "Overstyr undertekst",
+    "statusHome": "Hjemme",
+    "statusAway": "Borte",
+    "statusUnknown": "Ukjent",
+    "statusUnavailable": "Utilgjengelig"
   },
   "sv": {
     "international": "Internationella skyltar",
@@ -516,7 +540,7 @@
     "glowStrength": "Ljusstyrka",
     "lightEntity": "Ljusentitet",
     "rules": "Villkorsstyrda designer",
-    "ruleHint": "Första matchande regeln gäller. Saknade entiteter ignoreras. Regler åsidosätter vald användarprofil.",
+    "ruleHint": "Första matchande regeln vinner. Okänd och otillgänglig kan matchas med lika med / inte lika med. Saknad entitet behandlas som unavailable; saknade attribut ignoreras. Regler åsidosätter användarprofilen.",
     "addRule": "Lägg till regel",
     "removeRule": "Ta bort regel",
     "conditionState": "Tillstånd / värde",
@@ -550,7 +574,6 @@
     "pulse": "Mjuk puls",
     "shine": "Ljussvep",
     "scroll": "Rullande text",
-
     "personalization": "Personalisering",
     "baseProfile": "Standardskylt",
     "profileUser": "Användar-ID / välj användare",
@@ -657,7 +680,16 @@
     "colorYellow": "Gul",
     "colorPurple": "Lila",
     "colorOrange": "Orange",
-    "colorInvalid": "Ange en HEX-färg med sex siffror, t.ex. #FF8800."
+    "colorInvalid": "Ange en HEX-färg med sex siffror, t.ex. #FF8800.",
+    "subtitleSource": "Undertextkälla",
+    "subtitleEntity": "Undertextentitet (valfri)",
+    "subtitleAttribute": "Undertextattribut (valfritt)",
+    "subtitleHint": "Använder huvudtextens entitet om fältet är tomt. Personstatus översätts automatiskt.",
+    "overrideSubtitle": "Åsidosätt undertext",
+    "statusHome": "Hemma",
+    "statusAway": "Borta",
+    "statusUnknown": "Okänd",
+    "statusUnavailable": "Otillgänglig"
   },
   "de": {
     "international": "Internationale Kennzeichen",
@@ -679,7 +711,7 @@
     "glowStrength": "Intensität",
     "lightEntity": "Lichtentität",
     "rules": "Bedingte Designs",
-    "ruleHint": "Die erste passende Regel gilt. Fehlende Entitäten werden ignoriert. Regeln überschreiben das gewählte Benutzerprofil.",
+    "ruleHint": "Die erste passende Regel gewinnt. Unknown und unavailable können mit gleich / ungleich verglichen werden. Eine fehlende Entität gilt als unavailable; fehlende Attribute werden ignoriert. Regeln überschreiben das Benutzerprofil.",
     "addRule": "Regel hinzufügen",
     "removeRule": "Regel entfernen",
     "conditionState": "Zustand / Wert",
@@ -713,7 +745,6 @@
     "pulse": "Sanftes Pulsieren",
     "shine": "Lichtreflex",
     "scroll": "Laufschrift",
-
     "personalization": "Personalisierung",
     "baseProfile": "Standardschild",
     "profileUser": "Benutzer-ID / Benutzer auswählen",
@@ -820,7 +851,16 @@
     "colorYellow": "Gelb",
     "colorPurple": "Violett",
     "colorOrange": "Orange",
-    "colorInvalid": "Gib einen sechsstelligen HEX-Farbwert ein, z. B. #FF8800."
+    "colorInvalid": "Gib einen sechsstelligen HEX-Farbwert ein, z. B. #FF8800.",
+    "subtitleSource": "Untertitelquelle",
+    "subtitleEntity": "Untertitel-Entität (optional)",
+    "subtitleAttribute": "Untertitelattribut (optional)",
+    "subtitleHint": "Verwendet die Entität des Haupttexts, falls leer. Personenstatus wird automatisch übersetzt.",
+    "overrideSubtitle": "Untertitel überschreiben",
+    "statusHome": "Zuhause",
+    "statusAway": "Abwesend",
+    "statusUnknown": "Unbekannt",
+    "statusUnavailable": "Nicht verfügbar"
   }
 };
   const LANGUAGES = {en:'English',da:'Dansk',nb:'Norsk (bokmål)',sv:'Svenska',de:'Deutsch'};
@@ -1081,15 +1121,38 @@
   const str = v => String(v??'');
   const choice=(v,allowed,fallback)=>allowed.includes(v)?v:fallback;
   const iconOf=v=>/^mdi:[a-z0-9-]+$/.test(str(v))?str(v):'';
-  const ruleFields=['entity','attribute','operator','value','name','variant','text_color','glow_color','glow_strength'];
+  const ruleFields=['entity','attribute','operator','value','name','variant','text_color','glow_color','glow_strength','subtitle'];
   const rulesOf=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').slice(0,30).map(x=>Object.fromEntries(ruleFields.filter(k=>Object.hasOwn(x,k)).map(k=>[k,x[k]]))):[];
-  const matchRule=(r,hass)=>{const st=hass?.states?.[str(r.entity)];if(!st||['unknown','unavailable'].includes(st.state))return false;const val=r.attribute?st.attributes?.[r.attribute]:st.state;if(val==null||typeof val==='object')return false;const a=String(val),b=str(r.value);switch(r.operator){case 'ne':return a!==b;case 'gt':case 'lt':return a.trim()!==''&&b.trim()!==''&&Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&(r.operator==='gt'?Number(a)>Number(b):Number(a)<Number(b));default:return a===b;}};
-  const effectsOf=c=>({subtitle:nameOf(c.subtitle),subtitle_size:clamp(c.subtitle_size,12,48,26),subtitle_color:colorOf(c.subtitle_color),icon:iconOf(c.icon),icon_position:choice(c.icon_position,['left','right'],'left'),icon_color:colorOf(c.icon_color),icon_size:clamp(c.icon_size,24,110,66),glow_mode:choice(c.glow_mode,['none','fixed','entity'],'none'),glow_color:colorOf(c.glow_color)==='auto'?'#36d477':colorOf(c.glow_color),glow_strength:clamp(c.glow_strength,0,100,65),glow_entity:str(c.glow_entity),animation:choice(c.animation,['none','rainbow','pulse','shine','scroll'],'none'),animation_speed:clamp(c.animation_speed,2,30,6)});
+  // State equality includes HA's unavailable/unknown states; numeric comparisons require real numbers.
+  const matchRule=(r,hass)=>{
+    const id=str(r.entity).trim();if(!id||!hass?.states)return false;
+    const st=hass.states[id];
+    const val=r.attribute?st?.attributes?.[r.attribute]:(st?.state??'unavailable');
+    if(val==null||typeof val==='object')return false;
+    const a=String(val),b=str(r.value);
+    switch(r.operator){case 'ne':return a!==b;case 'gt':case 'lt':return !['unknown','unavailable'].includes(st?.state)&&a.trim()!==''&&b.trim()!==''&&Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&(r.operator==='gt'?Number(a)>Number(b):Number(a)<Number(b));default:return a===b;}
+  };
+  const effectsOf=c=>({subtitle:nameOf(c.subtitle),subtitle_source:choice(c.subtitle_source,['fixed','entity'],'fixed'),subtitle_entity:str(c.subtitle_entity),subtitle_attribute:str(c.subtitle_attribute),subtitle_size:clamp(c.subtitle_size,12,48,26),subtitle_color:colorOf(c.subtitle_color),icon:iconOf(c.icon),icon_position:choice(c.icon_position,['left','right'],'left'),icon_color:colorOf(c.icon_color),icon_size:clamp(c.icon_size,24,110,66),glow_mode:choice(c.glow_mode,['none','fixed','entity'],'none'),glow_color:colorOf(c.glow_color)==='auto'?'#36d477':colorOf(c.glow_color),glow_strength:clamp(c.glow_strength,0,100,65),glow_entity:str(c.glow_entity),animation:choice(c.animation,['none','rainbow','pulse','shine','scroll'],'none'),animation_speed:clamp(c.animation_speed,2,30,6)});
   const glowOf=(c,hass)=>{let color=c.glow_color,strength=c.glow_strength;if(c.glow_mode==='none')strength=0;if(c.glow_mode==='entity'){const st=hass?.states?.[c.glow_entity];if(st?.state!=='on')strength=0;else{const rgb=st.attributes?.rgb_color;if(Array.isArray(rgb)&&rgb.length===3&&rgb.every(x=>Number.isFinite(x)))color='#'+rgb.map(x=>Math.round(clamp(x,0,255,0)).toString(16).padStart(2,'0')).join('');strength*=clamp(st.attributes?.brightness,0,255,255)/255;}}return {color,strength};};
   const profileFields = ['name','variant','font','letter_spacing','text_color','text_size','outline_width','outline_color','text_source','entity','attribute','prefix','suffix',...Object.keys(effectsOf({}))];
   const profilesOf = v => Array.isArray(v)?v.filter(p=>p&&typeof p.user_id==='string'&&p.user_id).map(p=>Object.fromEntries(['user_id',...profileFields].filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]]))):[];
   const appearance = (c,hass) => ({...c,...effectsOf(c),name:nameOf(c.name??strings(c.language,hass).defaultName),variant:normalizeVariant(c.variant),font:fontKey(c.font),letter_spacing:spacingOf(c.letter_spacing),text_color:colorOf(c.text_color),text_size:clamp(c.text_size,30,145,undefined),outline_width:clamp(c.outline_width,0,14,undefined),outline_color:colorOf(c.outline_color),text_source:textSource(c.text_source),entity:str(c.entity),attribute:str(c.attribute),prefix:str(c.prefix),suffix:str(c.suffix)});
-  const effectiveConfig = (c,hass) => {const p=c.user_profiles.find(p=>p.user_id===hass?.user?.id);const base={...c,...p};const r=rulesOf(c.design_rules).find(r=>matchRule(r,hass));if(r){for(const k of ['name','variant','text_color','glow_color','glow_strength'])if(r[k]!=null&&r[k]!=='')base[k]=r[k];if(r.name!=null&&r.name!=='')base.text_source='fixed';if(r.glow_color||r.glow_strength!=null&&r.glow_strength!=='')base.glow_mode='fixed';}return appearance(base,hass);};
+  const displayedSubtitle=(c,hass)=>{
+    if(c.subtitle_source!=='entity')return c.subtitle;
+    const id=(c.subtitle_entity||c.entity).trim();if(!id)return c.subtitle;
+    const st=hass?.states?.[id],t=strings(c.language,hass);
+    const state=st?.state??'unavailable';
+    if(state==='unknown')return t.statusUnknown;
+    if(state==='unavailable')return t.statusUnavailable;
+    const val=c.subtitle_attribute?st?.attributes?.[c.subtitle_attribute]:state;
+    if(val==null||typeof val==='object')return c.subtitle;
+    if(!c.subtitle_attribute&&/^(person|device_tracker)\./.test(id)){
+      if(val==='home')return t.statusHome;
+      if(val==='not_home'||val==='away')return t.statusAway;
+    }
+    return nameOf(val);
+  };
+  const effectiveConfig = (c,hass) => {const p=c.user_profiles.find(p=>p.user_id===hass?.user?.id);const base={...c,...p};const r=rulesOf(c.design_rules).find(r=>matchRule(r,hass));if(r){for(const k of ['name','variant','text_color','glow_color','glow_strength','subtitle'])if(r[k]!=null&&r[k]!=='')base[k]=r[k];if(r.name!=null&&r.name!=='')base.text_source='fixed';if(r.subtitle!=null&&r.subtitle!=='')base.subtitle_source='fixed';if(r.glow_color||r.glow_strength!=null&&r.glow_strength!=='')base.glow_mode='fixed';}const a=appearance(base,hass);return {...a,subtitle:displayedSubtitle(a,hass)};};
   const displayedText = (c,hass) => {let value;if(c.text_source==='user')value=hass?.user?.name;else if(c.text_source==='entity'){const state=hass?.states?.[c.entity];if(state&&!['unknown','unavailable'].includes(state.state))value=c.attribute?state.attributes?.[c.attribute]:state.state;}if(value==null||typeof value==='object')return c.name;return nameOf(c.prefix+String(value)+c.suffix);};
   const actionOf = v => {const a=v&&typeof v==='object'?v:{};return {...a,action:['none','navigate','url','more-info','perform-action','call-service'].includes(a.action)?a.action:'none'};};
   const esc = v => str(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1117,7 +1180,7 @@
       const wasOpen=this._open;
       if(previous!==hass?.user?.id){this._open=false;this._load();this._render();return;}
       if(this._lang!==resolveLanguage(this._config.language,hass)){
-        this._render();if(wasOpen&&this._els.gear){this._els.panel.hidden=false;this._els.input.value=this._draft.name;this._els.gear.setAttribute('aria-expanded','true');}return;
+        if(!wasOpen)this._load();this._render();if(wasOpen&&this._els.gear){this._els.panel.hidden=false;this._els.input.value=this._draft.name;this._els.gear.setAttribute('aria-expanded','true');}return;
       }
       const next=effectiveConfig(this._config,hass);if(JSON.stringify(next)!==JSON.stringify(this._active)){this._load();this._applyConfigAppearance();this._preview();return;}
       if(!this._open&&this._els&&(this._active.text_source!=='fixed'||this._active.glow_mode==='entity'))this._preview();
@@ -1131,7 +1194,7 @@
     _load(){
       this._active=effectiveConfig(this._config,this._hass);
       // Local legacy overrides must never leak across personalized/dynamic plates.
-      this._localAllowed=!this._config.user_profiles.length&&!rulesOf(this._config.design_rules).length&&this._active.text_source==='fixed';
+      this._localAllowed=!this._config.user_profiles.length&&!rulesOf(this._config.design_rules).length&&this._active.text_source==='fixed'&&this._active.subtitle_source==='fixed';
       this._saved={name:this._active.name,variant:this._active.variant};
       if(this._localAllowed)try{const v=JSON.parse(localStorage.getItem(this._key)||localStorage.getItem(this._key.replace(':v1:',':'))||'null');if(v&&typeof v.name==='string'&&typeof v.variant==='string')this._saved={name:nameOf(v.name),variant:normalizeVariant(v.variant)};}catch(_){}
       this._draft={...this._saved};
@@ -1283,10 +1346,10 @@
     }
   }
 
-  const effectFields=[['subtitle','text',''],['subtitle_size','range',26,12,48],['subtitle_color','color','#ffffff'],['icon','text',''],['icon_position','select','left'],['icon_color','color','#ffffff'],['icon_size','range',66,24,110],['glow_mode','select','none'],['glow_color','color','#36d477'],['glow_strength','range',65,0,100],['glow_entity','text',''],['animation','select','none'],['animation_speed','range',6,2,30]];
-  const effectLabels={subtitle:'subtitle',subtitle_size:'subtitleSize',subtitle_color:'subtitleColor',icon:'icon',icon_position:'iconPosition',icon_color:'iconColor',icon_size:'iconSize',glow_mode:'glowMode',glow_color:'glowColor',glow_strength:'glowStrength',glow_entity:'lightEntity',animation:'animationType',animation_speed:'animationSpeed'};
-  const effectControl=(k,t)=>{const [,type,def,min,max]=effectFields.find(f=>f[0]===k);const attr=`data-effect="${k}"`;const options=k==='icon_position'?[['left',t.left],['right',t.right]]:k==='glow_mode'?[['none',t.none],['fixed',t.glowFixed],['entity',t.glowEntity]]:[['none',t.none],['rainbow',t.rainbow],['pulse',t.pulse],['shine',t.shine],['scroll',t.scroll]];return `<label>${t[effectLabels[k]]}${type==='select'?`<select ${attr}>${opts(options)}</select>`:type==='range'?`<output data-effect-output="${k}"></output><input ${attr} type="range" min="${min}" max="${max}" step="1">`:type==='color'?`<input ${attr} type="color" value="${def}">${k==='glow_color'?'':`<span class="check"><input type="checkbox" data-effect-auto="${k}">${t.colorAuto}</span>`}`:`<input ${attr} type="text" ${k==='icon'?'list="lb-icon-examples"':k==='glow_entity'?'list="lb-entities"':''}>`}</label>`;};
-  const effectSection=(t,title,fields)=>`<details class="extra advanced"><summary>${title}</summary><div>${fields.map(k=>effectControl(k,t)).join('')}${fields.includes('icon')?`<datalist id="lb-icon-examples">${Object.keys(DEMO_ICONS).map(k=>`<option value="${k}"></option>`).join('')}</datalist><div class="hint">${t.iconHint}</div>`:''}</div></details>`;
+  const effectFields=[['subtitle_source','select','fixed'],['subtitle_entity','text',''],['subtitle_attribute','text',''],['subtitle','text',''],['subtitle_size','range',26,12,48],['subtitle_color','color','#ffffff'],['icon','text',''],['icon_position','select','left'],['icon_color','color','#ffffff'],['icon_size','range',66,24,110],['glow_mode','select','none'],['glow_color','color','#36d477'],['glow_strength','range',65,0,100],['glow_entity','text',''],['animation','select','none'],['animation_speed','range',6,2,30]];
+  const effectLabels={subtitle_source:'subtitleSource',subtitle_entity:'subtitleEntity',subtitle_attribute:'subtitleAttribute',subtitle:'subtitle',subtitle_size:'subtitleSize',subtitle_color:'subtitleColor',icon:'icon',icon_position:'iconPosition',icon_color:'iconColor',icon_size:'iconSize',glow_mode:'glowMode',glow_color:'glowColor',glow_strength:'glowStrength',glow_entity:'lightEntity',animation:'animationType',animation_speed:'animationSpeed'};
+  const effectControl=(k,t)=>{const [,type,def,min,max]=effectFields.find(f=>f[0]===k);const attr=`data-effect="${k}"`;const options=k==='subtitle_source'?[['fixed',t.fixedText],['entity',t.entityText]]:k==='icon_position'?[['left',t.left],['right',t.right]]:k==='glow_mode'?[['none',t.none],['fixed',t.glowFixed],['entity',t.glowEntity]]:[['none',t.none],['rainbow',t.rainbow],['pulse',t.pulse],['shine',t.shine],['scroll',t.scroll]];return `<label>${t[effectLabels[k]]}${type==='select'?`<select ${attr}>${opts(options)}</select>`:type==='range'?`<output data-effect-output="${k}"></output><input ${attr} type="range" min="${min}" max="${max}" step="1">`:type==='color'?`<input ${attr} type="color" value="${def}">${k==='glow_color'?'':`<span class="check"><input type="checkbox" data-effect-auto="${k}">${t.colorAuto}</span>`}`:`<input ${attr} type="text" ${k==='icon'?'list="lb-icon-examples"':['glow_entity','subtitle_entity'].includes(k)?'list="lb-entities"':''}>`}</label>`;};
+  const effectSection=(t,title,fields)=>`<details class="extra advanced"><summary>${title}</summary><div>${fields.map(k=>effectControl(k,t)).join('')}${fields.includes('subtitle_source')?`<div class="hint">${t.subtitleHint}</div>`:''}${fields.includes('icon')?`<datalist id="lb-icon-examples">${Object.keys(DEMO_ICONS).map(k=>`<option value="${k}"></option>`).join('')}</datalist><div class="hint">${t.iconHint}</div>`:''}</div></details>`;
   class Editor extends HTMLElement {
     constructor(){ super(); this.attachShadow({mode:'open'}); }
     set hass(hass){ const first=!this._hass;this._hass=hass; if(this._config && this._lang!==resolveLanguage(this._config.language,hass)){this._render();this._sync();}if(first){this._loadUsers();this._fillLists();} }
@@ -1322,7 +1385,7 @@
           <div class="fonts" role="group" aria-label="${t.chooseFont}">${fontChoices(t)}</div>
         </div>
         <div class="extra"><label>${t.tapAction}<select class="action-kind">${opts([['none',t.none],['navigate',t.navigate],['url',t.url],['more-info',t.moreInfo],['perform-action',t.service]])}</select></label><div class="action-fields" style="display:grid;gap:8px" hidden><label>${t.actionTarget}<input class="action-value" type="text"></label><label class="action-entity-label">${t.serviceEntity}<input class="action-entity" type="text" list="lb-entities"></label><label class="check"><input class="action-confirm" type="checkbox">${t.confirmation}</label></div></div>
-        ${effectSection(t,t.subtitleSection,['subtitle','subtitle_size','subtitle_color','icon','icon_position','icon_color','icon_size'])}
+        ${effectSection(t,t.subtitleSection,['subtitle_source','subtitle_entity','subtitle_attribute','subtitle','subtitle_size','subtitle_color','icon','icon_position','icon_color','icon_size'])}
         ${effectSection(t,t.lighting,['glow_mode','glow_color','glow_strength','glow_entity'])}
         ${effectSection(t,t.animation,['animation','animation_speed'])}
         <details class="extra advanced rules"><summary>${t.rules}</summary><div><div class="hint">${t.ruleHint}</div><div class="rule-list"></div><button class="rule-add" type="button">${t.addRule}</button></div></details>
@@ -1363,11 +1426,11 @@
     }
     _syncRules(){const r=this.shadowRoot,t=I18N[this._lang],rules=rulesOf(this._config.design_rules),list=r.querySelector('.rule-list');const signature=JSON.stringify([this._lang,rules]);if(list.dataset.signature===signature)return;list.dataset.signature=signature;
       const field=(k,label,val,extra='')=>`<label>${label}<input type="text" data-rule-field="${k}" value="${esc(val)}" ${extra}></label>`;
-      list.innerHTML=rules.map((rule,i)=>`<div class="rule-row" data-index="${i}"><strong>${i+1}.</strong>${field('entity',t.entityId,rule.entity,'list="lb-entities"')}${field('attribute',t.conditionAttribute,rule.attribute)}<label>${t.operator}<select data-rule-field="operator">${opts([['eq',t.equals],['ne',t.notEquals],['gt',t.above],['lt',t.below]])}</select></label>${field('value',t.conditionState,rule.value)}${field('name',t.overrideName,rule.name,`placeholder="${t.inherit}"`)}<label>${t.overrideDesign}<select data-rule-field="variant">${opts([['',t.inherit],...Object.keys(VARIANTS).map(k=>[k,t[k]])])}</select></label>${field('text_color',t.overrideColor,rule.text_color,'placeholder="#ffffff"')}${field('glow_color',t.overrideGlow,rule.glow_color,'placeholder="#36d477"')}<label>${t.overrideStrength}<input type="number" min="0" max="100" data-rule-field="glow_strength" value="${esc(rule.glow_strength)}" placeholder="${t.inherit}"></label><button type="button" class="rule-remove">${t.removeRule}</button></div>`).join('');
+      list.innerHTML=rules.map((rule,i)=>`<div class="rule-row" data-index="${i}"><strong>${i+1}.</strong>${field('entity',t.entityId,rule.entity,'list="lb-entities"')}${field('attribute',t.conditionAttribute,rule.attribute)}<label>${t.operator}<select data-rule-field="operator">${opts([['eq',t.equals],['ne',t.notEquals],['gt',t.above],['lt',t.below]])}</select></label>${field('value',t.conditionState,rule.value)}${field('name',t.overrideName,rule.name,`placeholder="${t.inherit}"`)}${field('subtitle',t.overrideSubtitle,rule.subtitle,`placeholder="${t.inherit}"`)}<label>${t.overrideDesign}<select data-rule-field="variant">${opts([['',t.inherit],...Object.keys(VARIANTS).map(k=>[k,t[k]])])}</select></label>${field('text_color',t.overrideColor,rule.text_color,'placeholder="#ffffff"')}${field('glow_color',t.overrideGlow,rule.glow_color,'placeholder="#36d477"')}<label>${t.overrideStrength}<input type="number" min="0" max="100" data-rule-field="glow_strength" value="${esc(rule.glow_strength)}" placeholder="${t.inherit}"></label><button type="button" class="rule-remove">${t.removeRule}</button></div>`).join('');
       list.querySelectorAll('.rule-row').forEach(row=>{const i=Number(row.dataset.index);row.querySelector('[data-rule-field=operator]').value=rules[i].operator||'eq';row.querySelector('[data-rule-field=variant]').value=rules[i].variant||'';row.querySelectorAll('[data-rule-field]').forEach(el=>el.addEventListener('change',()=>{const next=rulesOf(this._config.design_rules);next[i]={...next[i],[el.dataset.ruleField]:el.type==='number'&&el.value!==''?Number(el.value):el.value};list.dataset.signature=JSON.stringify([this._lang,next]);this._change('design_rules',next);}));row.querySelector('.rule-remove').addEventListener('click',()=>this._change('design_rules',rulesOf(this._config.design_rules).filter((_,j)=>i!==j)));});}
     _sync(){
       const r = this.shadowRoot, c = this._view();this._syncProfiles();
-      const effects=effectsOf(c);for(const [k,type,def] of effectFields){const el=r.querySelector(`[data-effect="${k}"]`);const val=effects[k];if(el)el.value=val==='auto'&&type==='color'?def:val;const auto=r.querySelector(`[data-effect-auto="${k}"]`);if(auto)auto.checked=val==='auto';const out=r.querySelector(`[data-effect-output="${k}"]`);if(out)out.textContent=val+(k==='animation_speed'?' s':k==='glow_strength'?' %':' px');}this._syncRules();
+      const effects=effectsOf(c);for(const [k,type,def] of effectFields){const el=r.querySelector(`[data-effect="${k}"]`);const val=effects[k];if(el)el.value=val==='auto'&&type==='color'?def:val;const auto=r.querySelector(`[data-effect-auto="${k}"]`);if(auto)auto.checked=val==='auto';const out=r.querySelector(`[data-effect-output="${k}"]`);if(out)out.textContent=val+(k==='animation_speed'?' s':k==='glow_strength'?' %':' px');}for(const k of ['subtitle_entity','subtitle_attribute'])r.querySelector(`[data-effect="${k}"]`).closest('label').hidden=effects.subtitle_source!=='entity';this._syncRules();
       const source=textSource(c.text_source);r.querySelector('.text-source').value=source;r.querySelector('.entity-fields').hidden=source!=='entity';r.querySelector('.affix-fields').hidden=source==='fixed';for(const k of ['entity','attribute','prefix','suffix'])r.querySelector('.'+k).value=str(c[k]);
       const size=clamp(c.text_size,30,145,isLicense(c.variant)?120:118),width=clamp(c.outline_width,0,14,isLicense(c.variant)?0:7);r.querySelector('.text-size').value=size;r.querySelector('.size-value').textContent=size+' px';r.querySelector('.outline-width').value=width;r.querySelector('.outline-value').textContent=width+' px';const outline=colorOf(c.outline_color);r.querySelector('.outline-auto').checked=outline==='auto';r.querySelector('.outline-color').value=outline==='auto'?'#101010':outline;
       const a=actionOf(this._config.tap_action),kind=a.action==='call-service'?'perform-action':a.action;r.querySelector('.action-kind').value=kind;r.querySelector('.action-fields').hidden=kind==='none';r.querySelector('.action-entity-label').hidden=kind!=='perform-action';const actionValue=r.querySelector('.action-value');actionValue.value=a.navigation_path||a.url_path||a.entity||a.perform_action||a.service||'';if(kind==='more-info')actionValue.setAttribute('list','lb-entities');else actionValue.removeAttribute('list');r.querySelector('.action-entity').value=typeof a.target?.entity_id==='string'?a.target.entity_id:'';r.querySelector('.action-confirm').checked=!!a.confirmation;

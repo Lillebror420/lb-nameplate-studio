@@ -1,6 +1,6 @@
 # LB Nameplate Studio
 
-**Version 1.2.0** · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Lillebror420/lb-nameplate-studio/releases)
+**Version 1.2.1** · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Lillebror420/lb-nameplate-studio/releases)
 
 A customizable nameplate and international license plate-style card for Home Assistant.
 
@@ -27,7 +27,7 @@ The project is intended for HACS custom repository installation first. It is not
 
 ### Manual installation
 
-Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.2.0` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
+Download `lb-nameplate-studio.js` from the [latest release](https://github.com/Lillebror420/lb-nameplate-studio/releases/latest), or use the file in `dist/` on the default branch. Copy it to `/config/www/lb-nameplate-studio.js` and add `/local/lb-nameplate-studio.js?v=1.2.1` as a JavaScript module in dashboard resources. Reload your browser. No separate image files, custom integrations, API keys or external services are required.
 
 ## Configuration
 
@@ -68,6 +68,9 @@ show_settings: false
 | `user_profiles` | `[]` | Per-user overrides, matched by Home Assistant user ID |
 | `tap_action` | `action: none` | Optional tap/click action |
 | `subtitle` | Empty | Optional second line (up to 32 Unicode code points) |
+| `subtitle_source` | `fixed` | `fixed` or `entity` for live subtitle text |
+| `subtitle_entity` | Empty | Entity for the subtitle; defaults to `entity` |
+| `subtitle_attribute` | Empty | Optional attribute instead of the entity state |
 | `subtitle_size` | `26` | Subtitle size, 12–48 SVG units |
 | `subtitle_color` | `auto` | Main text color or quoted HEX color |
 | `icon` | Empty | Optional MDI icon, e.g. `mdi:home` |
@@ -179,7 +182,7 @@ Backlighting is a visual effect only. It never changes the light. In entity mode
 
 ### Conditional designs
 
-Create rules in the visual editor or YAML. Rules are evaluated from top to bottom; the first matching rule overrides the relevant user profile or default plate. A rule can change the name (which switches that rule to fixed text), variant, text color, glow color and/or glow strength. Unspecified fields are inherited. Use `eq` (equals), `ne` (not equal), `gt` (numeric greater than) or `lt` (numeric less than). Optional `attribute` selects an entity attribute instead of its state. Missing, unknown and unavailable entities do not match. If no rules match, the usual profile or default design is displayed. The optional local gear is disabled for conditional plates.
+Create rules in the visual editor or YAML. Rules are evaluated from top to bottom; the first matching rule overrides the relevant user profile or default plate. A rule can change the name (which switches that rule to fixed text), variant, text color, glow color, glow strength and/or subtitle. A non-empty rule subtitle overrides the dynamic subtitle for that rule. Unspecified fields are inherited. Use `eq` (equals), `ne` (not equal), `gt` (numeric greater than) or `lt` (numeric less than). Optional `attribute` selects an entity attribute instead of its state. State comparisons (`eq`, `ne`) include `unknown` and `unavailable`. A configured entity that is missing from the state registry is treated as `unavailable`. Empty entity IDs and missing attributes do not match; numeric comparisons ignore unknown/unavailable states. If no rules match, the usual profile or default design is displayed. The optional local gear is disabled for conditional plates.
 
 ```yaml
 type: custom:lb-nameplate-studio
@@ -201,6 +204,30 @@ design_rules:
     name: Warm room
     variant: solid_red
 ```
+
+### Live presence subtitle and design
+
+Choose **Entity state** under **Subtitle source** in the subtitle and icon section. Set a subtitle entity, or leave it empty to reuse `entity`. Person and device tracker states `home`, `not_home` and `away` are localized in the selected card language. Unknown and unavailable states are also localized; zone names remain unchanged. The fixed subtitle is used if no entity is configured or a requested attribute is missing. A non-empty subtitle override in a matching design rule takes precedence.
+
+```yaml
+type: custom:lb-nameplate-studio
+name: Alex
+variant: busplys_green
+show_settings: false
+entity: person.alex
+subtitle_source: entity
+glow_mode: fixed
+glow_color: "#36d477"
+glow_strength: 44
+design_rules:
+  - entity: person.alex
+    operator: ne
+    value: home
+    variant: busplys_red
+    glow_color: "#ff3030"
+```
+
+Only `home` is green; every other state, including named zones and missing entities, is red. This does not require another custom card or integration.
 
 The Live Demo includes sample presence, temperature, RGB light state and color controls. Replace demo entity IDs with real entities in Home Assistant. Lighting and rule changes in the demo are simulated.
 
@@ -256,7 +283,7 @@ Remove the old `/local/lb-nameplate.js?...` dashboard resource before installing
 
 ## Compatibility and support
 
-The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. The earlier 1.0.3 release was installed successfully via the Home Assistant marketplace. Version 1.2.0 features have been tested with mocked Home Assistant frontend data in Chromium; live Home Assistant installation, native icon rendering and action execution remain to be verified. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
+The module was tested in a standalone Chromium preview with mocked Home Assistant frontend data. The earlier 1.0.3 release was installed successfully via the Home Assistant marketplace. Version 1.2.1 includes automated tests for dynamic subtitles and unavailable-state rules; live Home Assistant installation, native icon rendering and action execution remain to be verified. Please report issues with your Home Assistant version, browser, card configuration and a screenshot with personal details removed.
 
 [Report an issue](https://github.com/Lillebror420/lb-nameplate-studio/issues) · [Changelog](CHANGELOG.md)
 
@@ -272,4 +299,4 @@ MIT. See [LICENSE](LICENSE). The crystal artwork is procedural; the five bus uph
 
 1. Update `VERSION` and the header in `dist/lb-nameplate-studio.js`, the version display and script URLs in `index.html`, this README and the top entry in `CHANGELOG.md`.
 2. Run `node tests/smoke.cjs` and commit the files.
-3. Push a matching tag (for example `v1.2.0`). The Release workflow creates a GitHub release with the matching changelog entry and the JavaScript asset. For an existing tag, run the workflow manually using that tag; it reads the files from the tagged commit, not the current branch.
+3. Push a matching tag (for example `v1.2.1`). The Release workflow creates a GitHub release with the matching changelog entry and the JavaScript asset. For an existing tag, run the workflow manually using that tag; it reads the files from the tagged commit, not the current branch.

@@ -1,0 +1,57 @@
+name: Publish release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag, e.g. v1.2.0'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and extract release notes
+        run: |
+          node --check dist/lb-nameplate-studio.js
+          node tests/smoke.cjs
+          python3 - <<'PY'
+          import os, re, pathlib
+          version = os.environ['TAG'][1:]
+          code = pathlib.Path('dist/lb-nameplate-studio.js').read_text()
+          assert re.search(r"const VERSION = '" + re.escape(version) + r"'", code), 'Tag and module version differ'
+          log = pathlib.Path('CHANGELOG.md').read_text()
+          headings = list(re.finditer(r'^## (\d+\.\d+\.\d+)[^\n]*\n', log, re.M))
+          assert headings and headings[0].group(1) == version, 'Top changelog entry must match tag'
+          end = headings[1].start() if len(headings)>1 else len(log)
+          notes = log[headings[0].end():end].strip()
+          assert notes, 'Empty changelog entry'
+          pathlib.Path('/tmp/lb-release-notes.md').write_text(notes+'\n')
+          PY
+      - name: Publish notes and JavaScript asset
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file /tmp/lb-release-notes.md
+            gh release upload "$TAG" dist/lb-nameplate-studio.js --clobber
+          else
+            gh release create "$TAG" dist/lb-nameplate-studio.js --verify-tag --title "$TAG" --notes-file /tmp/lb-release-notes.md
+          fi

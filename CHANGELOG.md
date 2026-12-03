@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1
+
+- Add dynamic subtitles from an entity state or optional attribute, independently of the main text.
+- Localize home, away, unknown and unavailable status labels across all five languages; keep named zones unchanged.
+- Allow equality and inequality design rules to match unknown/unavailable states and treat missing entities as unavailable. Numeric comparisons still ignore invalid states and missing attributes.
+- Add optional fixed subtitle overrides to design rules, including in the visual editor.
+- Expand the Live Demo presence simulator with unknown, unavailable and a named zone.
+- Preserve existing designs, profiles, fixed subtitles and versioned release workflow.
+
 ## 1.2.0
 
 - Add optional fixed-color backlighting or RGB/brightness synchronization with a light entity.
