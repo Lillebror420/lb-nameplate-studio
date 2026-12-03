@@ -38,3 +38,15 @@ card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'home'},'sensor
 card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'not_home'},'sensor.temp':{state:'29'}}};assert.equal(card._active.name,'HOT');
 card.hass={language:'en',user:{id:'b'},states:{'person.a':{state:'unavailable'},'sensor.temp':{state:'unknown'}}};assert.equal(card._active.name,'Default');
 console.log('Smoke checks passed');
+
+// Release version must agree across the public entry points.
+const root=require('node:path').join(__dirname,'..');
+const read=name=>fs.readFileSync(require('node:path').join(root,name),'utf8');
+const version=code.match(/const VERSION = '([0-9]+\.[0-9]+\.[0-9]+)'/)[1];
+assert.ok(code.includes(`| v${version} |`));
+assert.equal(read('CHANGELOG.md').match(/^## ([0-9]+\.[0-9]+\.[0-9]+)/m)[1],version);
+assert.ok(read('README.md').includes(`**Version ${version}**`));
+assert.ok(read('README.md').includes(`lb-nameplate-studio.js?v=${version}`));
+assert.ok(read('index.html').includes(`releases/tag/v${version}\">v${version}<`));
+for(const file of ['dist/lb-nameplate-studio.js','demo.js'])assert.ok(read('index.html').includes(`${file}?v=${version}`));
+console.log(`Release version checks passed: ${version}`);
