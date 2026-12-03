@@ -1,5 +1,7 @@
 # LB Nameplate Studio
 
+**Version 1.2.0** · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Lillebror420/lb-nameplate-studio/releases)
+
 A customizable nameplate and international license plate-style card for Home Assistant.
 
 ![Gallery of all thirty-seven plate designs](screenshots/gallery.png)
@@ -265,3 +267,9 @@ The readable, dependency-free source is `dist/lb-nameplate-studio.js`. No build 
 ## License
 
 MIT. See [LICENSE](LICENSE). The crystal artwork is procedural; the five bus upholstery designs are newly generated, bus-upholstery-inspired illustrations. No third-party product photographs or reference images are distributed. System fonts are not included. Not affiliated with Home Assistant or any vehicle registration authority.
+
+## Maintainer release checklist
+
+1. Update `VERSION` and the header in `dist/lb-nameplate-studio.js`, the version display and script URLs in `index.html`, this README and the top entry in `CHANGELOG.md`.
+2. Run `node tests/smoke.cjs` and commit the files.
+3. Push a matching tag (for example `v1.2.0`). The Release workflow creates a GitHub release with the matching changelog entry and the JavaScript asset. For an existing tag, run the workflow manually using that tag; it reads the files from the tagged commit, not the current branch.
